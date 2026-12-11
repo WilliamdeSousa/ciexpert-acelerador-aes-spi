@@ -106,6 +106,9 @@ wave:
 synth:
 	setarch `uname -m` -R dc_shell -f $(SYNTH_DIR)/synth.tcl
 
+synth_ff:
+	CORNER=ff setarch `uname -m` -R dc_shell -f $(SYNTH_DIR)/synth.tcl
+
 # ==========================================================
 # Regra de Arquivo: Gera o TCL BASE apenas se ele NÃO existir
 # ==========================================================
@@ -135,6 +138,7 @@ clean_synth:
 		work \
 		$(SYNTH_DIR)/work \
 		$(SYNTH_DIR)/reports/*.rpt \
+		$(SYNTH_DIR)/reports/ff/*.rpt \
 		$(SYNTH_DIR)/*.rpt \
 		$(SYNTH_DIR)/*.ddc \
 		$(SYNTH_DIR)/*.db \
@@ -183,4 +187,4 @@ clean_fm:
 # ==========================================================
 clean: clean_sim clean_synth clean_fm
 
-.PHONY: lint compile run cdc wave synth fm_gen formality clean clean_sim clean_synth clean_fm
+.PHONY: lint compile run cdc wave synth synth_ff fm_gen formality clean clean_sim clean_synth clean_fm

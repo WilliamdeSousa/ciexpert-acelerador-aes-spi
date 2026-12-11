@@ -1,0 +1,2701 @@
+ 
+****************************************
+Report : reference
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Fri Dec 11 14:54:06 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+DFFARX1_RVT        saed32rvt_ff1p16vn40c
+                                  7.116032      10     71.160321  n
+DFFARX2_RVT        saed32rvt_ff1p16vn40c
+                                  7.624320       1      7.624320  n
+HADDX1_RVT         saed32rvt_ff1p16vn40c
+                                  3.303872       1      3.303872  r
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720       4      5.082880  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       3      4.574592  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       3      7.624320  
+minisoc_aes_top               102422.828875
+                                                 1  102422.828875 h, n
+minisoc_mem_mux                 197.724034       1    197.724034  h, n
+minisoc_memory                    0.000000       1      0.000000  b
+minisoc_pll_mock                  0.000000       1      0.000000  b
+minisoc_spi                    6188.406486       1   6188.406486  h, n
+-----------------------------------------------------------------------------
+Total 13 references                                 108914.429156
+
+****************************************
+Design: minisoc_aes_top 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      15     30.497282  
+AND3X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.287296       4      9.149184  
+AND4X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     509   1293.592965  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       2      5.591168  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     842   2139.892488  
+AO221X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+AO222X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872       8     26.430977  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       5     15.248640  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728     256    780.730347  
+DFFARX1_RVT        saed32rvt_ff1p16vn40c
+                                  7.116032      22    156.552707  n
+DFFARX2_RVT        saed32rvt_ff1p16vn40c
+                                  7.624320      17    129.613441  n
+DFFASX1_RVT        saed32rvt_ff1p16vn40c
+                                  7.116032       1      7.116032  n
+DFFSSRX2_RVT       saed32rvt_ff1p16vn40c
+                                  7.624320       1      7.624320  n
+DFFX1_RVT          saed32rvt_ff1p16vn40c
+                                  6.607744     739   4883.122976  n
+HADDX1_RVT         saed32rvt_ff1p16vn40c
+                                  3.303872       6     19.823233  r
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720     534    678.564483  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720       4      5.082880  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864      25     38.121599  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+MUX41X1_RVT        saed32rvt_ff1p16vn40c
+                                  5.591168      32    178.917374  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864     204    311.072248  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       8     14.232064  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152     161    327.337489  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     493   1252.929925  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       2      5.591168  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       3      8.386752  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OA221X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OA222X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872       3      9.911616  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     308    626.210848  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       4      9.149184  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440       4     10.165760  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448     101    436.365240  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448      29    125.292990  
+minisoc_aes_dp                59077.552422       1  59077.552422  h, n
+minisoc_aes_key_exp           29764.329188       1  29764.329188  h, n
+-----------------------------------------------------------------------------
+Total 41 references                                 102422.828875
+
+****************************************
+Design: minisoc_aes_dp 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     258    655.691523  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       3      8.386752  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+DFFARX1_RVT        saed32rvt_ff1p16vn40c
+                                  7.116032       2     14.232064  n
+DFFARX2_RVT        saed32rvt_ff1p16vn40c
+                                  7.624320       5     38.121600  n
+DFFSSRX2_RVT       saed32rvt_ff1p16vn40c
+                                  7.624320       1      7.624320  n
+DFFX1_RVT          saed32rvt_ff1p16vn40c
+                                  6.607744     126    832.575771  n
+DFFX2_RVT          saed32rvt_ff1p16vn40c
+                                  7.116032       1      7.116032  n
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720     356    452.376322  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720     168    213.480961  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872       1      3.303872  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       1      1.779008  
+NAND3X1_RVT        saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152     109    221.613579  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     652   1657.018887  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       2      5.591168  
+NOR2X4_RVT         saed32rvt_ff1p16vn40c
+                                  3.303872       1      3.303872  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     138    280.574990  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440     128    325.304321  
+OR4X2_RVT          saed32rvt_ff1p16vn40c
+                                  3.812160       1      3.812160  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       2      8.640896  
+minisoc_aes_add_round_key_0     742.608779       1    742.608779  h
+minisoc_aes_add_round_key_1     717.702648       1    717.702648  h
+minisoc_aes_add_round_key_2     715.669495       1    715.669495  h
+minisoc_aes_inv_mix_columns    3476.944032       1   3476.944032  h
+minisoc_aes_inv_shift_rows        0.000000       1      0.000000  h
+minisoc_aes_inv_sub_bytes     23586.088363       1  23586.088363  h
+minisoc_aes_mix_columns        1880.411429       1   1880.411429  h
+minisoc_aes_shift_rows            0.000000       1      0.000000  h
+minisoc_aes_sub_bytes         23202.839226       1  23202.839226  h
+-----------------------------------------------------------------------------
+Total 31 references                                 59077.552422
+
+****************************************
+Design: minisoc_aes_add_round_key_0 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720     127    161.381441  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       1      1.524864  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448      23     99.370302  
+XNOR2X2_RVT        saed32rvt_ff1p16vn40c
+                                  4.574592     105    480.332172  
+-----------------------------------------------------------------------------
+Total 4 references                                    742.608779
+
+****************************************
+Design: minisoc_aes_add_round_key_1 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720     128    162.652161  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448     120    518.453751  
+XNOR2X2_RVT        saed32rvt_ff1p16vn40c
+                                  4.574592       8     36.596737  
+-----------------------------------------------------------------------------
+Total 3 references                                    717.702648
+
+****************************************
+Design: minisoc_aes_add_round_key_2 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720     128    162.652161  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448     128    553.017334  
+-----------------------------------------------------------------------------
+Total 2 references                                    715.669495
+
+****************************************
+Design: minisoc_aes_inv_mix_columns 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720       5      6.353600  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448     635   2743.484430  
+XNOR2X2_RVT        saed32rvt_ff1p16vn40c
+                                  4.574592     158    722.785554  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 4 references                                   3476.944032
+
+****************************************
+Design: minisoc_aes_inv_shift_rows 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+-----------------------------------------------------------------------------
+Total 0 references                                      0.000000
+
+****************************************
+Design: minisoc_aes_inv_sub_bytes 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+minisoc_aes_inv_sbox_0         1479.880531       1   1479.880531  h
+minisoc_aes_inv_sbox_1         1464.631887       1   1464.631887  h
+minisoc_aes_inv_sbox_2         1469.460628       1   1469.460628  h
+minisoc_aes_inv_sbox_3         1460.311440       1   1460.311440  h
+minisoc_aes_inv_sbox_4         1439.217491       1   1439.217491  h
+minisoc_aes_inv_sbox_5         1495.129173       1   1495.129173  h
+minisoc_aes_inv_sbox_6         1466.410902       1   1466.410902  h
+minisoc_aes_inv_sbox_7         1472.256212       1   1472.256212  h
+minisoc_aes_inv_sbox_8         1448.112528       1   1448.112528  h
+minisoc_aes_inv_sbox_9         1447.604241       1   1447.604241  h
+minisoc_aes_inv_sbox_10        1469.714770       1   1469.714770  h
+minisoc_aes_inv_sbox_11        1468.444051       1   1468.444051  h
+minisoc_aes_inv_sbox_12        1516.223123       1   1516.223123  h
+minisoc_aes_inv_sbox_13        1482.676115       1   1482.676115  h
+minisoc_aes_inv_sbox_14        1492.841875       1   1492.841875  h
+minisoc_aes_inv_sbox_15        1513.173396       1   1513.173396  h
+-----------------------------------------------------------------------------
+Total 16 references                                 23586.088363
+
+****************************************
+Design: minisoc_aes_inv_sbox_0 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      14     28.464129  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      72    182.983681  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      21     53.370240  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      25     76.243198  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       1      6.607744  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      45     57.182400  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      77     97.845440  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       5      7.624320  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       3      6.099456  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      20     66.077442  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       1      1.524864  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       7     12.453056  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       8     16.265217  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     162    411.713282  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      15     41.933759  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       6     18.298368  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       3      7.624320  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     132    268.376078  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       1      2.287296  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      21     53.370240  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       7     24.906112  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 28 references                                  1479.880531
+
+****************************************
+Design: minisoc_aes_inv_sbox_1 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      11     22.364673  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      75    190.608001  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      24     60.994560  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      25     76.243198  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       1      6.607744  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      27     34.309440  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      94    119.447680  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       7     10.674048  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      19     62.773570  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       3      4.574592  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       4      7.116032  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     169    429.503362  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR2X4_RVT         saed32rvt_ff1p16vn40c
+                                  3.303872       1      3.303872  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      16     44.729343  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       8     24.397823  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       5     15.248640  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     115    233.812492  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       1      2.287296  
+OR2X4_RVT          saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      20     50.828800  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       7     24.906112  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 28 references                                  1464.631887
+
+****************************************
+Design: minisoc_aes_inv_sbox_2 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      21     42.696194  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      77    195.690881  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      24     60.994560  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      23     70.143742  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      35     44.475200  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      88    111.823360  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       9     13.723776  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      20     66.077442  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       1      1.524864  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       2      3.558016  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152      10     20.331521  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     142    360.884481  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      16     44.729343  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     141    286.674447  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       1      2.287296  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      17     43.204480  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016      10     35.580161  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 25 references                                  1469.460628
+
+****************************************
+Design: minisoc_aes_inv_sbox_3 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      17     34.563586  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      67    170.276481  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      20     50.828800  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      24     73.193470  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       7     21.348095  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      40     50.828800  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      77     97.845440  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       8     12.198912  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       3      6.099456  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      18     59.469698  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008      13     23.127104  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       3      6.099456  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     163    414.254722  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      20     55.911679  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       5     15.248640  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     119    241.945100  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       1      2.287296  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      17     43.204480  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       9     32.022145  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 25 references                                  1460.311440
+
+****************************************
+Design: minisoc_aes_inv_sbox_4 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152       8     16.265217  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      64    162.652161  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      24     60.994560  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      12     36.596735  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      40     50.828800  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      89    113.094080  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       7     10.674048  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      28     92.508419  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       5      7.624320  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008      14     24.906112  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       5     10.165761  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       4      8.132608  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     164    416.796162  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       9     25.160256  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     126    256.177165  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      27     68.618880  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       5     17.790080  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 24 references                                  1439.217491
+
+****************************************
+Design: minisoc_aes_inv_sbox_5 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      19     38.629890  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      68    172.817921  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      27     68.618880  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      15     45.745919  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      48     60.994560  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      92    116.906240  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       9     13.723776  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      17     56.165826  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       5      7.624320  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       7     12.453056  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     156    396.464642  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      14     39.138175  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728      10     30.497279  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     160    325.304337  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      15     38.121600  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       8     28.464128  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 24 references                                  1495.129173
+
+****************************************
+Design: minisoc_aes_inv_sbox_6 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152       6     12.198913  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      71    180.442241  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      28     71.160320  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      13     39.646463  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      49     62.265280  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      86    109.281920  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       5      7.624320  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       3      6.099456  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      28     92.508419  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       1      1.524864  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       8     14.232064  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     155    393.923202  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      10     27.955840  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       6     18.298368  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     149    302.939663  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      23     58.453120  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016      12     42.696193  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 23 references                                  1466.410902
+
+****************************************
+Design: minisoc_aes_inv_sbox_7 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152       3      6.099456  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      60    152.486401  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       2      5.591168  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      28     71.160320  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      13     39.646463  
+AOI21X2_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872       2      6.607744  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       1      6.607744  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      47     59.723840  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      90    114.364800  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       5      7.624320  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       3      6.099456  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      24     79.292931  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008      17     30.243137  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     148    376.133121  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       4     11.182336  
+NOR2X4_RVT         saed32rvt_ff1p16vn40c
+                                  3.303872       6     19.823233  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      14     39.138175  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     137    278.541838  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       3      6.861888  
+OR2X4_RVT          saed32rvt_ff1p16vn40c
+                                  2.795584       3      8.386752  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      24     60.994560  
+OR3X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       6     21.348096  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 31 references                                  1472.256212
+
+****************************************
+Design: minisoc_aes_inv_sbox_8 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      14     28.464129  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      68    172.817921  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      23     58.453120  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      24     73.193470  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+AOI222X1_RVT       saed32rvt_ff1p16vn40c
+                                  3.812160       2      7.624320  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      41     52.099520  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      85    108.011200  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       9     13.723776  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       3      6.099456  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      19     62.773570  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       2      3.049728  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       7     12.453056  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       5     10.165761  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     150    381.216002  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR2X4_RVT         saed32rvt_ff1p16vn40c
+                                  3.303872       1      3.303872  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      18     50.320511  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       8     24.397823  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       5     12.707200  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     120    243.978252  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       1      2.287296  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      23     58.453120  
+OR3X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       8     28.464128  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 28 references                                  1448.112528
+
+****************************************
+Design: minisoc_aes_inv_sbox_9 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      14     28.464129  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      73    185.525121  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      20     50.828800  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      21     64.044286  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      33     41.933760  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      79    100.386880  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       7     10.674048  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      18     59.469698  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       2      3.049728  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       3      5.337024  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       4      8.132608  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     156    396.464642  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      15     41.933759  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728      13     39.646463  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       7     17.790080  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     136    276.508686  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       1      2.287296  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      22     55.911680  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       6     21.348096  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 24 references                                  1447.604241
+
+****************************************
+Design: minisoc_aes_inv_sbox_10 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      19     38.629890  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      67    170.276481  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      23     58.453120  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      23     70.143742  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      49     62.265280  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      79    100.386880  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       7     10.674048  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       3      6.099456  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      17     56.165826  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       8     14.232064  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       4      8.132608  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     153    388.840322  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      20     55.911679  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728      11     33.547007  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       4     10.165760  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     137    278.541838  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      20     50.828800  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       5     17.790080  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 24 references                                  1469.714770
+
+****************************************
+Design: minisoc_aes_inv_sbox_11 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152       5     10.165761  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      57    144.862081  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      15     38.121600  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      21     64.044286  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      33     41.933760  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      86    109.281920  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       8     12.198912  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      24     79.292931  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       1      1.524864  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008      15     26.685120  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       6     12.198913  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     167    424.420482  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      15     41.933759  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       3      7.624320  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       5     15.248640  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     143    290.740751  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      20     50.828800  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016      11     39.138177  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 24 references                                  1468.444051
+
+****************************************
+Design: minisoc_aes_inv_sbox_12 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152       3      6.099456  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      54    137.237761  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      18     45.745920  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      25     76.243198  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      39     49.558080  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      82    104.199040  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864      11     16.773504  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      27     89.204547  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       8     14.232064  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       4      8.132608  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     180    457.459202  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR2X4_RVT         saed32rvt_ff1p16vn40c
+                                  3.303872       4     13.215488  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      22     61.502847  
+NOR3X4_RVT         saed32rvt_ff1p16vn40c
+                                  3.558016       1      3.558016  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       8     24.397823  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       4     10.165760  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     141    286.674447  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       2      4.574592  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      20     50.828800  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       9     32.022145  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 25 references                                  1516.223123
+
+****************************************
+Design: minisoc_aes_inv_sbox_13 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      17     34.563586  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      68    172.817921  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      17     43.204480  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      20     60.994558  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       5     15.248640  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      47     59.723840  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      79    100.386880  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864      10     15.248640  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      21     69.381314  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008      11     19.569088  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       8     16.265217  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     158    401.547522  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      19     53.116095  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728      10     30.497279  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     141    286.674447  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      19     48.287360  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       5     17.790080  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 23 references                                  1482.676115
+
+****************************************
+Design: minisoc_aes_inv_sbox_14 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      11     22.364673  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      54    137.237761  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      20     50.828800  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      21     64.044286  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      41     52.099520  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      75     95.304000  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       8     12.198912  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       4      8.132608  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      27     89.204547  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008      10     17.790080  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152      10     20.331521  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     173    439.669122  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      18     50.320511  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728      12     36.596735  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       3      7.624320  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       6     18.298368  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     140    284.641294  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      19     48.287360  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       6     21.348096  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 23 references                                  1492.841875
+
+****************************************
+Design: minisoc_aes_inv_sbox_15 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      13     26.430977  
+AND3X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.287296       1      2.287296  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      62    157.569281  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      12     30.497280  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      21     64.044286  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       6     18.298368  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      47     59.723840  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      70     88.950400  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       6      9.149184  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       4      8.132608  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      21     69.381314  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       1      1.524864  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       7     12.453056  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152      18     36.596738  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     172    437.127682  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      17     47.524927  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728      12     36.596735  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       7     17.790080  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     141    286.674447  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      21     53.370240  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       8     28.464128  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 26 references                                  1513.173396
+
+****************************************
+Design: minisoc_aes_mix_columns 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448     395   1706.576929  
+XNOR2X2_RVT        saed32rvt_ff1p16vn40c
+                                  4.574592      38    173.834500  
+-----------------------------------------------------------------------------
+Total 2 references                                   1880.411429
+
+****************************************
+Design: minisoc_aes_shift_rows 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+-----------------------------------------------------------------------------
+Total 0 references                                      0.000000
+
+****************************************
+Design: minisoc_aes_sub_bytes 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+minisoc_aes_sbox_0             1445.571092       1   1445.571092  h
+minisoc_aes_sbox_1             1413.294802       1   1413.294802  h
+minisoc_aes_sbox_2             1459.040723       1   1459.040723  h
+minisoc_aes_sbox_3             1428.035156       1   1428.035156  h
+minisoc_aes_sbox_4             1425.747860       1   1425.747860  h
+minisoc_aes_sbox_5             1466.665045       1   1466.665045  h
+minisoc_aes_sbox_6             1452.178834       1   1452.178834  h
+minisoc_aes_sbox_7             1480.897107       1   1480.897107  h
+minisoc_aes_sbox_8             1419.902547       1   1419.902547  h
+minisoc_aes_sbox_9             1500.466198       1   1500.466198  h
+minisoc_aes_sbox_10            1447.095957       1   1447.095957  h
+minisoc_aes_sbox_11            1449.891540       1   1449.891540  h
+minisoc_aes_sbox_12            1436.167762       1   1436.167762  h
+minisoc_aes_sbox_13            1486.488274       1   1486.488274  h
+minisoc_aes_sbox_14            1446.079380       1   1446.079380  h
+minisoc_aes_sbox_15            1445.316949       1   1445.316949  h
+-----------------------------------------------------------------------------
+Total 16 references                                 23202.839226
+
+****************************************
+Design: minisoc_aes_sbox_0 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      12     24.397825  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      71    180.442241  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      24     60.994560  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      14     42.696191  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      32     40.663040  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      85    108.011200  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       8     12.198912  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      38    125.547140  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       2      3.049728  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       7     12.453056  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     144    365.967361  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      14     39.138175  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       6     18.298368  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     137    278.541838  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       1      2.287296  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      16     40.663040  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016      13     46.254209  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 26 references                                  1445.571092
+
+****************************************
+Design: minisoc_aes_sbox_1 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      24     48.795650  
+AND3X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.287296       1      2.287296  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      58    147.403521  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       3      8.386752  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      28     71.160320  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      27     82.342654  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       5     15.248640  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      32     40.663040  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      84    106.740480  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864      10     15.248640  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       4      8.132608  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      37    122.243268  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008      11     19.569088  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     117    297.348481  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      18     50.320511  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     113    229.746188  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       5     11.436480  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      26     66.077440  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       7     24.906112  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 26 references                                  1413.294802
+
+****************************************
+Design: minisoc_aes_sbox_2 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      17     34.563586  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      68    172.817921  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       3      8.386752  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      22     55.911680  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      18     54.895103  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+AOI22X2_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872       1      3.303872  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      40     50.828800  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      66     83.867520  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864      11     16.773504  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      34    112.331652  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       1      1.524864  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       5      8.895040  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       3      6.099456  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     151    383.757442  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      16     44.729343  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       5     15.248640  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     130    264.309773  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       6     13.723776  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      23     58.453120  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       4     14.232064  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 27 references                                  1459.040723
+
+****************************************
+Design: minisoc_aes_sbox_3 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      20     40.663042  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      67    170.276481  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       4     11.182336  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      29     73.701760  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      15     45.745919  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       1      6.607744  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      45     57.182400  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      76     96.574720  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       8     12.198912  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      36    118.939396  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       1      1.524864  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       9     16.011072  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     130    330.387201  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      14     39.138175  
+NOR3X2_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     125    254.144013  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       1      2.287296  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      25     63.536000  
+OR3X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       8     28.464128  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 31 references                                  1428.035156
+
+****************************************
+Design: minisoc_aes_sbox_4 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      19     38.629890  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      72    182.983681  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       3      8.386752  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      28     71.160320  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      21     64.044286  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       1      6.607744  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      40     50.828800  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      68     86.408960  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       8     12.198912  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       5     10.165761  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      36    118.939396  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       4      7.116032  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     131    332.928641  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      13     36.342592  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       5     15.248640  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     122    248.044557  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       2      4.574592  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      24     60.994560  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       8     28.464128  
+OR4X2_RVT          saed32rvt_ff1p16vn40c
+                                  3.812160       1      3.812160  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 27 references                                  1425.747860
+
+****************************************
+Design: minisoc_aes_sbox_5 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      13     26.430977  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      65    165.193601  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       2      5.591168  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      27     68.618880  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      21     64.044286  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       1      6.607744  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      38     48.287360  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      76     96.574720  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       9     13.723776  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      38    125.547140  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       2      3.049728  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       7     12.453056  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     152    386.298882  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       2      5.591168  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       8     22.364672  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       3      7.624320  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+OAI22X2_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872       1      3.303872  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     132    268.376078  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       2      4.574592  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      19     48.287360  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016      11     39.138177  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 30 references                                  1466.665045
+
+****************************************
+Design: minisoc_aes_sbox_6 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      18     36.596738  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      71    180.442241  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       2      5.591168  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      21     53.370240  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      24     73.193470  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       7     21.348095  
+AOI22X2_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872       1      3.303872  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       1      6.607744  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      38     48.287360  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      74     94.033280  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       9     13.723776  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      35    115.635524  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       7     12.453056  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     149    378.674562  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      14     39.138175  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     124    252.110861  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      25     63.536000  
+OR3X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       3     10.674048  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 25 references                                  1452.178834
+
+****************************************
+Design: minisoc_aes_sbox_7 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      12     24.397825  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      62    157.569281  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       3      8.386752  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      26     66.077440  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      23     70.143742  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       6     18.298368  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       2     13.215488  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      37     47.016640  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      70     88.950400  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       7     10.674048  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      35    115.635524  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       9     16.011072  
+NAND3X2_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       8     16.265217  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     152    386.298882  
+NOR2X4_RVT         saed32rvt_ff1p16vn40c
+                                  3.303872       3      9.911616  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      14     39.138175  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       6     18.298368  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     123    250.077709  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       2      4.574592  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      25     63.536000  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       5     17.790080  
+OR4X2_RVT          saed32rvt_ff1p16vn40c
+                                  3.812160       1      3.812160  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 29 references                                  1480.897107
+
+****************************************
+Design: minisoc_aes_sbox_8 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      15     30.497282  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      66    167.735041  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       5     13.977920  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      28     71.160320  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      16     48.795647  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       5     15.248640  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      41     52.099520  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      68     86.408960  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864      10     15.248640  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      38    125.547140  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       2      3.049728  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       5      8.895040  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       3      6.099456  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     135    343.094401  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      17     47.524927  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728      10     30.497279  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     127    258.210317  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      19     48.287360  
+OR3X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       5     17.790080  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 25 references                                  1419.902547
+
+****************************************
+Design: minisoc_aes_sbox_9 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      21     42.696194  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      63    160.110721  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       2      5.591168  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      26     66.077440  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      21     64.044286  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       2     13.215488  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      45     57.182400  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      92    116.906240  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       5      7.624320  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      35    115.635524  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       6     10.674048  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       7     14.232065  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     148    376.133121  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      11     30.751424  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       5     15.248640  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     135    274.475534  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       2      4.574592  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      16     40.663040  
+OR3X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016      12     42.696193  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 28 references                                  1500.466198
+
+****************************************
+Design: minisoc_aes_sbox_10 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      14     28.464129  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      73    185.525121  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       3      8.386752  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      23     58.453120  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      15     45.745919  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       1      6.607744  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      27     34.309440  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      86    109.281920  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       9     13.723776  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      38    125.547140  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       2      3.049728  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       5      8.895040  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     141    358.343041  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      15     41.933759  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       5     15.248640  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OAI22X2_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872       1      3.303872  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     135    274.475534  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       1      2.287296  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      17     43.204480  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016      12     42.696193  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 29 references                                  1447.095957
+
+****************************************
+Design: minisoc_aes_sbox_11 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      19     38.629890  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      61    155.027841  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      25     63.536000  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      25     76.243198  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       2     13.215488  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      41     52.099520  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      72     91.491840  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       9     13.723776  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      36    118.939396  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       1      1.524864  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       6     10.674048  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     133    338.011521  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      14     39.138175  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728      12     36.596735  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       5     12.707200  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     135    274.475534  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       3      6.861888  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      13     33.038720  
+OR3X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       9     32.022145  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 29 references                                  1449.891540
+
+****************************************
+Design: minisoc_aes_sbox_12 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152       6     12.198913  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      64    162.652161  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       2      5.591168  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      30     76.243200  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      15     45.745919  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       6     18.298368  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       1      6.607744  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      45     57.182400  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      59     74.972480  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864      13     19.823231  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      37    122.243268  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       1      1.524864  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       8     14.232064  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       3      6.099456  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       4      8.132608  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     164    416.796162  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      10     27.955840  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OAI22X2_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872       1      3.303872  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     114    231.779340  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       1      2.287296  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      22     55.911680  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       8     28.464128  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 29 references                                  1436.167762
+
+****************************************
+Design: minisoc_aes_sbox_13 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      11     22.364673  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      63    160.110721  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      25     63.536000  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      23     70.143742  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      46     58.453120  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      74     94.033280  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864      11     16.773504  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       3      6.099456  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      37    122.243268  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       2      3.049728  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       5      8.895040  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     167    424.420482  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      20     55.911679  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     120    243.978252  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       4      9.149184  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      20     50.828800  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       8     28.464128  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 26 references                                  1486.488274
+
+****************************************
+Design: minisoc_aes_sbox_14 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      20     40.663042  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      54    137.237761  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       5     13.977920  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      24     60.994560  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      20     60.994558  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       7     21.348095  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       1      6.607744  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      40     50.828800  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      70     88.950400  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864       9     13.723776  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      35    115.635524  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       2      3.049728  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008      13     23.127104  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     146    371.050241  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      14     39.138175  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728      10     30.497279  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     132    268.376078  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       2      4.574592  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      14     35.580160  
+OR3X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016      10     35.580161  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 28 references                                  1446.079380
+
+****************************************
+Design: minisoc_aes_sbox_15 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      22     44.729346  
+AND3X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.287296       1      2.287296  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      66    167.735041  
+AO21X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       5     13.977920  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      27     68.618880  
+AO22X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      17     51.845375  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       3     19.823233  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      35     44.475200  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      64     81.326080  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864      13     19.823231  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      38    125.547140  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864       1      1.524864  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008       7     12.453056  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       4      8.132608  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     132    335.470081  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      17     47.524927  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     128    260.243469  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       2      4.574592  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      22     55.911680  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       8     28.464128  
+XOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  4.574592       1      4.574592  
+-----------------------------------------------------------------------------
+Total 30 references                                  1445.316949
+
+****************************************
+Design: minisoc_aes_key_exp 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440    1870   4752.492819  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     667   1695.140487  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+DFFARX1_RVT        saed32rvt_ff1p16vn40c
+                                  7.116032       1      7.116032  n
+DFFARX2_RVT        saed32rvt_ff1p16vn40c
+                                  7.624320       5     38.121600  n
+DFFX1_RVT          saed32rvt_ff1p16vn40c
+                                  6.607744    1535  10142.887373  n
+DFFX2_RVT          saed32rvt_ff1p16vn40c
+                                  7.116032       1      7.116032  n
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720     253    321.492161  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720     382    485.415042  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864     158    240.928505  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152      48     97.591301  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872       2      6.607744  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864      28     42.696191  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152     131    266.342926  
+NBUFFX4_RVT        saed32rvt_ff1p16vn40c
+                                  2.541440      64    162.652161  
+NBUFFX8_RVT        saed32rvt_ff1p16vn40c
+                                  3.812160      11     41.933760  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440    1426   3624.093454  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       9     25.160256  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       3      8.386752  
+NOR3X2_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     294    597.746718  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296      10     22.872961  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440       4     10.165760  
+OR3X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440     128    325.304321  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448      51    220.342844  
+XNOR2X2_RVT        saed32rvt_ff1p16vn40c
+                                  4.574592      43    196.707461  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448      39    168.497469  
+XOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  4.574592      69    315.646856  
+minisoc_aes_sbox_16            1482.167822       1   1482.167822  h
+minisoc_aes_sbox_17            1479.118094       1   1479.118094  h
+minisoc_aes_sbox_18            1478.863950       1   1478.863950  h
+minisoc_aes_sbox_19            1489.537999       1   1489.537999  h
+-----------------------------------------------------------------------------
+Total 34 references                                 29764.329188
+
+****************************************
+Design: minisoc_aes_sbox_16 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      11     22.364673  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      65    165.193601  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      27     68.618880  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      29     88.442110  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       6     18.298368  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       2     13.215488  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      52     66.077440  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      76     96.574720  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864      14     21.348095  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      31    102.420035  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008      10     17.790080  
+NAND3X1_RVT        saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     150    381.216002  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      10     27.955840  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      14     39.138175  
+NOR3X2_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       3      7.624320  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152      94    191.116298  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296      11     25.160257  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      21     53.370240  
+OR3X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       5     17.790080  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 29 references                                  1482.167822
+
+****************************************
+Design: minisoc_aes_sbox_17 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      11     22.364673  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      65    165.193601  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      27     68.618880  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      29     88.442110  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       6     18.298368  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       3     19.823233  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      46     58.453120  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      75     95.304000  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864      13     19.823231  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      31    102.420035  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008      11     19.569088  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     152    386.298882  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584       7     19.569088  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      15     41.933759  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       3      7.624320  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152      94    191.116298  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296      12     27.447553  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      21     53.370240  
+OR3X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       5     17.790080  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 27 references                                  1479.118094
+
+****************************************
+Design: minisoc_aes_sbox_18 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      11     22.364673  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      65    165.193601  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      27     68.618880  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      29     88.442110  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       6     18.298368  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       3     19.823233  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      51     64.806720  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      72     91.491840  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864      10     15.248640  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      31    102.420035  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008      10     17.790080  
+NAND3X1_RVT        saed32rvt_ff1p16vn40c
+                                  2.795584       1      2.795584  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     148    376.133121  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      11     30.751424  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      14     39.138175  
+NOR3X2_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       3      7.624320  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       4     12.198912  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152      96    195.182602  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296      10     22.872961  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      21     53.370240  
+OR3X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       5     17.790080  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 29 references                                  1478.863950
+
+****************************************
+Design: minisoc_aes_sbox_19 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      16     32.530434  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      52    132.154881  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      26     66.077440  
+AOI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      24     73.193470  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+IBUFFX16_RVT       saed32rvt_ff1p16vn40c
+                                  6.607744       1      6.607744  
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      36     45.745920  
+INVX1_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720      90    114.364800  
+INVX2_RVT          saed32rvt_ff1p16vn40c
+                                  1.524864      14     21.348095  
+INVX4_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       3      6.099456  
+INVX8_RVT          saed32rvt_ff1p16vn40c
+                                  3.049728       1      3.049728  
+MUX21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872      31    102.420035  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008      10     17.790080  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     149    378.674562  
+NOR2X2_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      14     39.138175  
+NOR3X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.795584      23     64.298431  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728       8     24.397823  
+OA21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+OA22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OAI21X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       2      6.099456  
+OAI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       7     21.348095  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152     103    209.414667  
+OR2X2_RVT          saed32rvt_ff1p16vn40c
+                                  2.287296       9     20.585665  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440      12     30.497280  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016      12     42.696193  
+OR4X2_RVT          saed32rvt_ff1p16vn40c
+                                  3.812160       1      3.812160  
+XNOR2X1_RVT        saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 29 references                                  1489.537999
+
+****************************************
+Design: minisoc_mem_mux 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152       2      4.066304  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440      44    111.823360  
+DFFARX1_RVT        saed32rvt_ff1p16vn40c
+                                  7.116032       4     28.464128  n
+DFFASX1_RVT        saed32rvt_ff1p16vn40c
+                                  7.116032       4     28.464128  n
+DFFNARX1_RVT       saed32rvt_ff1p16vn40c
+                                  7.116032       1      7.116032  n
+DFFNARX2_RVT       saed32rvt_ff1p16vn40c
+                                  7.624320       1      7.624320  n
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720       8     10.165760  
+-----------------------------------------------------------------------------
+Total 7 references                                    197.724034
+
+****************************************
+Design: minisoc_spi 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.033152      13     26.430977  
+AND3X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.287296       3      6.861888  
+AND4X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       3      7.624320  
+AO21X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440     574   1458.786566  
+AO221X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       3      9.149184  
+AO222X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.303872       2      6.607744  
+AOI22X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728      69    210.431226  
+DFFARX1_RVT        saed32rvt_ff1p16vn40c
+                                  7.116032     429   3052.777781  n
+DFFARX2_RVT        saed32rvt_ff1p16vn40c
+                                  7.624320       1      7.624320  n
+DFFNARX1_RVT       saed32rvt_ff1p16vn40c
+                                  7.116032       1      7.116032  n
+DFFX1_RVT          saed32rvt_ff1p16vn40c
+                                  6.607744     117    773.106073  n
+FADDX1_RVT         saed32rvt_ff1p16vn40c
+                                  4.828736       1      4.828736  r
+HADDX1_RVT         saed32rvt_ff1p16vn40c
+                                  3.303872       8     26.430977  r
+INVX0_RVT          saed32rvt_ff1p16vn40c
+                                  1.270720     163    207.127361  
+MUX41X1_RVT        saed32rvt_ff1p16vn40c
+                                  5.591168       2     11.182336  
+NAND2X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.524864      20     30.497279  
+NAND3X0_RVT        saed32rvt_ff1p16vn40c
+                                  1.779008      34     60.486273  
+NAND4X0_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152      30     60.994563  
+NBUFFX2_RVT        saed32rvt_ff1p16vn40c
+                                  2.033152      40     81.326084  
+NOR2X0_RVT         saed32rvt_ff1p16vn40c
+                                  2.541440       2      5.082880  
+NOR4X1_RVT         saed32rvt_ff1p16vn40c
+                                  3.049728      32     97.591293  
+OA221X1_RVT        saed32rvt_ff1p16vn40c
+                                  3.049728       7     21.348095  
+OR2X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.033152       1      2.033152  
+OR3X1_RVT          saed32rvt_ff1p16vn40c
+                                  2.541440       1      2.541440  
+OR4X1_RVT          saed32rvt_ff1p16vn40c
+                                  3.558016       1      3.558016  
+XOR2X1_RVT         saed32rvt_ff1p16vn40c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 27 references                                  6188.406486
+1

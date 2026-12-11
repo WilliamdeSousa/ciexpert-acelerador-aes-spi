@@ -5,18 +5,18 @@ Warning: Design 'minisoc_top' contains 1 high-fanout nets. A fanout number of 10
 Report : qor
 Design : minisoc_top
 Version: X-2025.06-SP2
-Date   : Fri Dec 11 14:34:32 2026
+Date   : Fri Dec 11 15:04:36 2026
 ****************************************
 
 
   Timing Path Group 'clk'
   -----------------------------------
-  Levels of Logic:               8.00
-  Critical Path Length:          0.57
-  Critical Path Slack:          -0.14
+  Levels of Logic:               7.00
+  Critical Path Length:          0.42
+  Critical Path Slack:           0.00
   Critical Path Clk Period:      0.50
-  Total Negative Slack:        -42.47
-  No. of Violating Paths:      392.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
   Worst Hold Violation:          0.00
   Total Hold Violation:          0.00
   No. of Hold Violations:        0.00
@@ -25,37 +25,37 @@ Date   : Fri Dec 11 14:34:32 2026
   Timing Path Group 'mem_clk'
   -----------------------------------
   Levels of Logic:               1.00
-  Critical Path Length:          0.14
-  Critical Path Slack:           2.12
+  Critical Path Length:          0.12
+  Critical Path Slack:           2.14
   Critical Path Clk Period:      5.00
   Total Negative Slack:          0.00
   No. of Violating Paths:        0.00
-  Worst Hold Violation:         -0.09
-  Total Hold Violation:         -0.20
+  Worst Hold Violation:         -0.10
+  Total Hold Violation:         -0.30
   No. of Hold Violations:        3.00
   -----------------------------------
 
   Timing Path Group 'spi_sclk'
   -----------------------------------
   Levels of Logic:               1.00
-  Critical Path Length:          0.13
-  Critical Path Slack:          11.67
+  Critical Path Length:          0.11
+  Critical Path Slack:          11.69
   Critical Path Clk Period:     40.00
   Total Negative Slack:          0.00
   No. of Violating Paths:        0.00
-  Worst Hold Violation:         -0.10
-  Total Hold Violation:         -6.70
+  Worst Hold Violation:         -0.11
+  Total Hold Violation:         -7.89
   No. of Hold Violations:       84.00
   -----------------------------------
 
   Timing Path Group 'sys_clk'
   -----------------------------------
-  Levels of Logic:              19.00
-  Critical Path Length:          2.82
-  Critical Path Slack:          -2.40
+  Levels of Logic:              24.00
+  Critical Path Length:          1.13
+  Critical Path Slack:          -0.70
   Critical Path Clk Period:      0.50
-  Total Negative Slack:      -4210.71
-  No. of Violating Paths:     2457.00
+  Total Negative Slack:       -771.31
+  No. of Violating Paths:     2019.00
   Worst Hold Violation:          0.00
   Total Hold Violation:          0.00
   No. of Hold Violations:        0.00
@@ -66,12 +66,12 @@ Date   : Fri Dec 11 14:34:32 2026
   -----------------------------------
   Hierarchical Cell Count:         50
   Hierarchical Port Count:       4882
-  Leaf Cell Count:              36632
-  Buf/Inv Cell Count:            3914
-  Buf Cell Count:                 912
-  Inv Cell Count:                3002
+  Leaf Cell Count:              36834
+  Buf/Inv Cell Count:            3557
+  Buf Cell Count:                 592
+  Inv Cell Count:                2965
   CT Buf/Inv Cell Count:            0
-  Combinational Cell Count:     33606
+  Combinational Cell Count:     33808
   Sequential Cell Count:         3026
   Macro Count:                      0
   -----------------------------------
@@ -79,21 +79,21 @@ Date   : Fri Dec 11 14:34:32 2026
 
   Area
   -----------------------------------
-  Combinational Area:    85969.800009
-  Noncombinational Area: 20299.498456
-  Buf/Inv Area:           5937.058085
-  Total Buffer Area:          1899.47
-  Total Inverter Area:        4037.59
+  Combinational Area:    86650.651897
+  Noncombinational Area: 20317.288533
+  Buf/Inv Area:           5295.598582
+  Total Buffer Area:          1307.83
+  Total Inverter Area:        3987.77
   Macro/Black Box Area:      0.000000
-  Net Area:              27700.581955
+  Net Area:                  0.000000
   -----------------------------------
-  Cell Area:            106269.298465
-  Design Area:          133969.880420
+  Cell Area:            106967.940430
+  Design Area:          106967.940430
 
 
   Design Rules
   -----------------------------------
-  Total Number of Nets:         38531
+  Total Number of Nets:         38648
   Nets With Violations:             0
   Max Trans Violations:             0
   Max Cap Violations:               0
@@ -104,19 +104,19 @@ Date   : Fri Dec 11 14:34:32 2026
 
   Compile CPU Statistics
   -----------------------------------------
-  Resource Sharing:                    1.72
-  Logic Optimization:                 41.04
-  Mapping Optimization:               36.19
+  Resource Sharing:                    1.68
+  Logic Optimization:                 38.43
+  Mapping Optimization:               24.14
   -----------------------------------------
-  Overall Compile Time:              160.17
-  Overall Compile Wall Clock Time:   161.87
+  Overall Compile Time:              136.19
+  Overall Compile Wall Clock Time:   137.52
 
   --------------------------------------------------------------------
 
-  Design  WNS: 2.40  TNS: 4253.18  Number of Violating Paths: 2849
+  Design  WNS: 0.70  TNS: 771.31  Number of Violating Paths: 2019
 
 
-  Design (Hold)  WNS: 0.10  TNS: 6.89  Number of Violating Paths: 87
+  Design (Hold)  WNS: 0.11  TNS: 8.19  Number of Violating Paths: 87
 
   --------------------------------------------------------------------
 

@@ -1,0 +1,1008 @@
+CORNER=ff setarch `uname -m` -R dc_shell -f syn/synth.tcl
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version X-2025.06-SP2 for linux64 - Aug 27, 2025 
+
+                    Copyright (c) 1988 - 2025 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+Current time:       Fri Dec 11 14:51:40 2026
+Hostname:           srv-microeletronica3
+CPU Model:          INTEL(R) XEON(R) GOLD 6526Y
+CPU Details:        Cores = 1 : Sockets = 1 : Cache Size = 38400 KB : Freq = 2.80 GHz
+OS:                 Linux 4.18.0-553.132.1.el8_10.x86_64
+RAM:                251 GB (Free  46 GB)
+Swap:                15 GB (Free  15 GB)
+Work Filesystem:    /home mounted to /dev/sda1
+Tmp Filesystem:     / mounted to /dev/sdb2
+Work Disk:          3724 GB (Free 2687 GB)
+Tmp Disk:            99 GB (Free  77 GB)
+
+CPU Load: 3386%, Ram Free: 46 GB, Swap Free: 15 GB, Work Disk Free: 2687 GB, Tmp Disk Free: 77 GB
+# ==========================================================
+# Síntese lógica do minisoc_top (Design Compiler)
+# ==========================================================
+# Uso (na raiz do projeto):
+#   make synth      corner típica (tt, 1,05 V, 25 °C): baseline
+#   make synth_ff   corner rápida (ff, 1,16 V, -40 °C): comparação
+# Biblioteca: SAED32 RVT.
+# minisoc_memory e minisoc_pll_mock entram como caixas-pretas.
+set LIB_DIR  /Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm
+/Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm
+set TOP      minisoc_top
+minisoc_top
+# corner pela variável de ambiente CORNER (padrão: tt)
+if {[info exists ::env(CORNER)] && $::env(CORNER) eq "ff"} {
+  set LIB_NAME saed32rvt_ff1p16vn40c
+  set OUT      syn/reports/ff
+  set NET      syn/netlist/ff
+} else {
+  set LIB_NAME saed32rvt_tt1p05v25c
+  set OUT      syn/reports
+  set NET      syn/netlist
+}
+syn/netlist/ff
+puts "Corner: $LIB_NAME"
+Corner: saed32rvt_ff1p16vn40c
+file mkdir $OUT $NET syn/work
+set_app_var search_path    ". $LIB_DIR"
+. /Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm
+set_app_var target_library "$LIB_NAME.db"
+saed32rvt_ff1p16vn40c.db
+set_app_var link_library   "* $LIB_NAME.db"
+* saed32rvt_ff1p16vn40c.db
+# guia para o Formality (semana 9)
+set_svf $OUT/default.svf
+1
+define_design_lib WORK -path syn/work
+1
+# ----------------------------------------------------------
+# Leitura: RTL v1.0, com a memória e o PLL como caixas-pretas
+# ----------------------------------------------------------
+set rtl_files [list \
+  rtl/minisoc_aes/minisoc_aes_sbox.sv \
+  rtl/minisoc_aes/minisoc_aes_inv_sbox.sv \
+  rtl/minisoc_aes/minisoc_aes_sub_bytes.sv \
+  rtl/minisoc_aes/minisoc_aes_inv_sub_bytes.sv \
+  rtl/minisoc_aes/minisoc_aes_shift_rows.sv \
+  rtl/minisoc_aes/minisoc_aes_inv_shift_rows.sv \
+  rtl/minisoc_aes/minisoc_aes_mix_columns.sv \
+  rtl/minisoc_aes/minisoc_aes_inv_mix_columns.sv \
+  rtl/minisoc_aes/minisoc_aes_add_round_key.sv \
+  rtl/minisoc_aes/minisoc_aes_key_exp.sv \
+  rtl/minisoc_aes/minisoc_aes_dp.sv \
+  rtl/minisoc_aes/minisoc_aes_top.sv \
+  rtl/minisoc_spi/minisoc_spi.sv \
+  rtl/minisoc_mem/minisoc_mem_mux.sv \
+  syn/blackbox/minisoc_memory_bb.sv \
+  syn/blackbox/minisoc_pll_mock_bb.sv \
+  rtl/minisoc_top.sv]
+rtl/minisoc_aes/minisoc_aes_sbox.sv rtl/minisoc_aes/minisoc_aes_inv_sbox.sv rtl/minisoc_aes/minisoc_aes_sub_bytes.sv rtl/minisoc_aes/minisoc_aes_inv_sub_bytes.sv rtl/minisoc_aes/minisoc_aes_shift_rows.sv rtl/minisoc_aes/minisoc_aes_inv_shift_rows.sv rtl/minisoc_aes/minisoc_aes_mix_columns.sv rtl/minisoc_aes/minisoc_aes_inv_mix_columns.sv rtl/minisoc_aes/minisoc_aes_add_round_key.sv rtl/minisoc_aes/minisoc_aes_key_exp.sv rtl/minisoc_aes/minisoc_aes_dp.sv rtl/minisoc_aes/minisoc_aes_top.sv rtl/minisoc_spi/minisoc_spi.sv rtl/minisoc_mem/minisoc_mem_mux.sv syn/blackbox/minisoc_memory_bb.sv syn/blackbox/minisoc_pll_mock_bb.sv rtl/minisoc_top.sv
+analyze -format sverilog $rtl_files
+Running PRESTO HDLC
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_sbox.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_inv_sbox.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_sub_bytes.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_inv_sub_bytes.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_shift_rows.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_inv_shift_rows.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_mix_columns.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_inv_mix_columns.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_add_round_key.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_key_exp.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_dp.sv
+Compiling source file ./rtl/minisoc_aes/minisoc_aes_top.sv
+Compiling source file ./rtl/minisoc_spi/minisoc_spi.sv
+Compiling source file ./rtl/minisoc_mem/minisoc_mem_mux.sv
+Compiling source file ./syn/blackbox/minisoc_memory_bb.sv
+Compiling source file ./syn/blackbox/minisoc_pll_mock_bb.sv
+Compiling source file ./rtl/minisoc_top.sv
+Presto compilation completed successfully.
+Loading db file '/Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_ff1p16vn40c.db'
+1
+elaborate $TOP
+Loading db file '/Tools/synopsys/syn/X-2025.06-SP2/libraries/syn/gtech.db'
+Loading db file '/Tools/synopsys/syn/X-2025.06-SP2/libraries/syn/standard.sldb'
+  Loading link library 'saed32rvt_ff1p16vn40c'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+
+Inferred memory devices in process in routine 'minisoc_top' in file
+	 ./rtl/minisoc_top.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|    clk_rst_q_reg    | Flip-flop |   2   |  Y  | N  | None  | Async | N  |  29  |
+|    mem_rst_q_reg    | Flip-flop |   2   |  Y  | N  | None  | Async | N  |  42  |
+|   sys_sync_q_reg    | Flip-flop |   2   |  Y  | N  | None  | Async | N  | 115  |
+|    sys_rst_n_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  | 124  |
+|    sys_cnt_q_reg    | Flip-flop |   5   |  Y  | N  | None  | Async | N  | 124  |
+==================================================================================
+Presto compilation completed successfully. (minisoc_top)
+Module: minisoc_top, Ports: 82, Input: 49, Output: 33, Inout: 0
+Module: minisoc_top, Registers: 12, Async set/reset: 12, Sync set/reset: 0
+Information: Module minisoc_top report end. (ELAB-965)
+Elaborated 1 design.
+Current design is now 'minisoc_top'.
+Information: Building the design 'minisoc_spi'. (HDL-193)
+
+Statistics for case statements in always block in file
+	'./rtl/minisoc_spi/minisoc_spi.sv'
+============================================================
+|    Line    |  full/ parallel  |      block location      |
+============================================================
+|    203     |    auto/auto     | always block at line 186 |
+|    235     |    auto/auto     | always block at line 234 |
+============================================================
+
+Inferred memory devices in process in routine 'minisoc_spi' in file
+	 ./rtl/minisoc_spi/minisoc_spi.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|    bit_cnt_q_reg    | Flip-flop |   6   |  Y  | N  | None  | Async | N  |  71  |
+|     rx_sr_q_reg     | Flip-flop |  39   |  Y  | N  | None  | None  | N  |  79  |
+|     frame_q_reg     | Flip-flop |  39   |  Y  | N  | None  | None  | N  |  79  |
+|   frame_tgl_q_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  |  86  |
+|     miso_q_reg      | Flip-flop |   1   |  N  | N  | None  | Async | N  |  99  |
+|  frame_sync_q_reg   | Flip-flop |   3   |  Y  | N  | None  | Async | N  | 114  |
+|   frame_clk_q_reg   | Flip-flop |  39   |  Y  | N  | None  | None  | N  | 128  |
+|   frame_rdy_q_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  | 133  |
+|    status_q_reg     | Flip-flop |  13   |  Y  | N  | None  | Async | N  | 154  |
+|  status_meta_q_reg  | Flip-flop |  13   |  Y  | N  | None  | Async | N  | 154  |
+|  pll_div_sel_q_reg  | Flip-flop |   2   |  Y  | N  | None  | Async | N  | 186  |
+|      key_q_reg      | Flip-flop |  128  |  Y  | N  | None  | Async | N  | 186  |
+|      iv_q_reg       | Flip-flop |  128  |  Y  | N  | None  | Async | N  | 186  |
+|  counter_hi_q_reg   | Flip-flop |  32   |  Y  | N  | None  | Async | N  | 186  |
+|  counter_lo_q_reg   | Flip-flop |  32   |  Y  | N  | None  | Async | N  | 186  |
+|  num_blocks_q_reg   | Flip-flop |  32   |  Y  | N  | None  | Async | N  | 186  |
+|     mode_q_reg      | Flip-flop |   3   |  Y  | N  | None  | Async | N  | 186  |
+|    decrypt_q_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  | 186  |
+|   start_tgl_q_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  | 186  |
+|  mem_sel_aes_q_reg  | Flip-flop |   1   |  N  | N  | None  | Async | N  | 186  |
+|  pll_enable_q_reg   | Flip-flop |   1   |  N  | N  | None  | Async | N  | 186  |
+|     rdata_q_reg     | Flip-flop |  32   |  Y  | N  | None  | Async | N  | 256  |
+==================================================================================
+Presto compilation completed successfully. (minisoc_spi)
+Module: minisoc_spi, Ports: 380, Input: 18, Output: 362, Inout: 0
+Module: minisoc_spi, Registers: 548, Async set/reset: 431, Sync set/reset: 0
+Information: Module minisoc_spi report end. (ELAB-965)
+Information: Building the design 'minisoc_pll_mock'. (HDL-193)
+Presto compilation completed successfully. (minisoc_pll_mock)
+Module: minisoc_pll_mock, Ports: 7, Input: 5, Output: 2, Inout: 0
+Module: minisoc_pll_mock, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_pll_mock report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_top'. (HDL-193)
+
+Statistics for case statements in always block in file
+	'./rtl/minisoc_aes/minisoc_aes_top.sv'
+============================================================
+|    Line    |  full/ parallel  |      block location      |
+============================================================
+|    129     |    auto/auto     | always block at line 128 |
+|    137     |    auto/auto     | always block at line 136 |
+|    167     |    auto/auto     | always block at line 156 |
+============================================================
+
+Inferred memory devices in process in routine 'minisoc_aes_top' in file
+	 ./rtl/minisoc_aes/minisoc_aes_top.sv'.
+=====================================================================================
+|     Register Name      |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+=====================================================================================
+|      warmup_q_reg      | Flip-flop |   2   |  Y  | N  | None  | Async | N  |  58  |
+|    start_sync_q_reg    | Flip-flop |   3   |  Y  | N  | None  | Async | N  |  58  |
+|      error_q_reg       | Flip-flop |   1   |  N  | N  | None  | Async | N  | 156  |
+|      state_q_reg       | Flip-flop |   3   |  Y  | N  | None  | Async | N  | 156  |
+|       blk_q_reg        | Flip-flop |   8   |  Y  | N  | None  | Async | N  | 156  |
+|       word_q_reg       | Flip-flop |   3   |  Y  | N  | None  | Async | N  | 156  |
+|   blocks_done_q_reg    | Flip-flop |   9   |  Y  | N  | None  | Async | N  | 156  |
+| blocks_done_gray_q_reg | Flip-flop |   9   |  Y  | N  | None  | Async | N  | 156  |
+|       busy_q_reg       | Flip-flop |   1   |  N  | N  | None  | Async | N  | 156  |
+|       done_q_reg       | Flip-flop |   1   |  N  | N  | None  | Async | N  | 156  |
+|     decrypt_q_reg      | Flip-flop |   1   |  N  | N  | None  | None  | N  | 239  |
+|       key_q_reg        | Flip-flop |  128  |  Y  | N  | None  | None  | N  | 239  |
+|        iv_q_reg        | Flip-flop |  128  |  Y  | N  | None  | None  | N  | 239  |
+|       ctr_q_reg        | Flip-flop |  64   |  Y  | N  | None  | None  | N  | 239  |
+|    num_blocks_q_reg    | Flip-flop |  32   |  Y  | N  | None  | None  | N  | 239  |
+|       mode_q_reg       | Flip-flop |   3   |  Y  | N  | None  | None  | N  | 239  |
+|      chain_q_reg       | Flip-flop |  128  |  Y  | N  | None  | None  | N  | 239  |
+|        in_q_reg        | Flip-flop |  128  |  Y  | N  | None  | None  | N  | 239  |
+|       out_q_reg        | Flip-flop |  128  |  Y  | N  | None  | None  | N  | 239  |
+=====================================================================================
+Presto compilation completed successfully. (minisoc_aes_top)
+Module: minisoc_aes_top, Ports: 446, Input: 391, Output: 55, Inout: 0
+Module: minisoc_aes_top, Registers: 780, Async set/reset: 40, Sync set/reset: 0
+Information: Module minisoc_aes_top report end. (ELAB-965)
+Information: Building the design 'minisoc_mem_mux'. (HDL-193)
+
+Inferred memory devices in process in routine 'minisoc_mem_mux' in file
+	 ./rtl/minisoc_mem/minisoc_mem_mux.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|    aes_oth_q_reg    | Flip-flop |   2   |  Y  | N  | Async | None  | N  |  38  |
+|    aes_sel_q_reg    | Flip-flop |   2   |  Y  | N  | None  | Async | N  |  38  |
+|    aes_en_q_reg     | Flip-flop |   1   |  N  | N  | None  | Async | N  |  48  |
+|    ext_oth_q_reg    | Flip-flop |   2   |  Y  | N  | Async | None  | N  |  53  |
+|    ext_sel_q_reg    | Flip-flop |   2   |  Y  | N  | None  | Async | N  |  53  |
+|    ext_en_q_reg     | Flip-flop |   1   |  N  | N  | None  | Async | N  |  63  |
+==================================================================================
+Presto compilation completed successfully. (minisoc_mem_mux)
+Module: minisoc_mem_mux, Ports: 135, Input: 91, Output: 44, Inout: 0
+Module: minisoc_mem_mux, Registers: 10, Async set/reset: 10, Sync set/reset: 0
+Information: Module minisoc_mem_mux report end. (ELAB-965)
+Information: Building the design 'minisoc_memory'. (HDL-193)
+Presto compilation completed successfully. (minisoc_memory)
+Module: minisoc_memory, Ports: 76, Input: 44, Output: 32, Inout: 0
+Module: minisoc_memory, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_memory report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_key_exp'. (HDL-193)
+
+Statistics for case statements in always block in file
+	'./rtl/minisoc_aes/minisoc_aes_key_exp.sv'
+===========================================================
+|    Line    |  full/ parallel  |      block location     |
+===========================================================
+|     12     |    auto/auto     | always block at line 53 |
+===========================================================
+
+Inferred memory devices in process in routine 'minisoc_aes_key_exp' in file
+	 ./rtl/minisoc_aes/minisoc_aes_key_exp.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|     ready_q_reg     | Flip-flop |   1   |  N  | N  | None  | Async | N  |  63  |
+|      idx_q_reg      | Flip-flop |   4   |  Y  | N  | None  | Async | N  |  63  |
+|     busy_q_reg      | Flip-flop |   1   |  N  | N  | None  | Async | N  |  63  |
+|     last_q_reg      | Flip-flop |  128  |  Y  | N  | None  | None  | N  |  84  |
+|      rk_q_reg       | Flip-flop | 1408  |  Y  | N  | None  | None  | N  |  84  |
+==================================================================================
+Presto compilation completed successfully. (minisoc_aes_key_exp)
+Module: minisoc_aes_key_exp, Ports: 264, Input: 135, Output: 129, Inout: 0
+Module: minisoc_aes_key_exp, Registers: 1542, Async set/reset: 6, Sync set/reset: 0
+Information: Module minisoc_aes_key_exp report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_dp'. (HDL-193)
+
+Inferred memory devices in process in routine 'minisoc_aes_dp' in file
+	 ./rtl/minisoc_aes/minisoc_aes_dp.sv'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|     done_q_reg      | Flip-flop |   1   |  N  | N  | None  | Async | N  | 101  |
+|     round_q_reg     | Flip-flop |   4   |  Y  | N  | None  | Async | N  | 101  |
+|    decrypt_q_reg    | Flip-flop |   1   |  N  | N  | None  | Async | N  | 101  |
+|     busy_q_reg      | Flip-flop |   1   |  N  | N  | None  | Async | N  | 101  |
+|     state_q_reg     | Flip-flop |  128  |  Y  | N  | None  | None  | N  | 126  |
+==================================================================================
+Presto compilation completed successfully. (minisoc_aes_dp)
+Module: minisoc_aes_dp, Ports: 393, Input: 260, Output: 133, Inout: 0
+Module: minisoc_aes_dp, Registers: 135, Async set/reset: 7, Sync set/reset: 0
+Information: Module minisoc_aes_dp report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_sbox'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_sbox)
+Module: minisoc_aes_sbox, Ports: 16, Input: 8, Output: 8, Inout: 0
+Module: minisoc_aes_sbox, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_sbox report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_add_round_key'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_add_round_key)
+Module: minisoc_aes_add_round_key, Ports: 384, Input: 256, Output: 128, Inout: 0
+Module: minisoc_aes_add_round_key, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_add_round_key report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_sub_bytes'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_sub_bytes)
+Module: minisoc_aes_sub_bytes, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_sub_bytes, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_sub_bytes report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_shift_rows'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_shift_rows)
+Module: minisoc_aes_shift_rows, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_shift_rows, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_shift_rows report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_mix_columns'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_mix_columns)
+Module: minisoc_aes_mix_columns, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_mix_columns, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_mix_columns report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_inv_shift_rows'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_inv_shift_rows)
+Module: minisoc_aes_inv_shift_rows, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_inv_shift_rows, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_inv_shift_rows report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_inv_sub_bytes'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_inv_sub_bytes)
+Module: minisoc_aes_inv_sub_bytes, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_inv_sub_bytes, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_inv_sub_bytes report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_inv_mix_columns'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_inv_mix_columns)
+Module: minisoc_aes_inv_mix_columns, Ports: 256, Input: 128, Output: 128, Inout: 0
+Module: minisoc_aes_inv_mix_columns, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_inv_mix_columns report end. (ELAB-965)
+Information: Building the design 'minisoc_aes_inv_sbox'. (HDL-193)
+Presto compilation completed successfully. (minisoc_aes_inv_sbox)
+Module: minisoc_aes_inv_sbox, Ports: 16, Input: 8, Output: 8, Inout: 0
+Module: minisoc_aes_inv_sbox, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: Module minisoc_aes_inv_sbox report end. (ELAB-965)
+1
+current_design $TOP
+Current design is 'minisoc_top'.
+{minisoc_top}
+link
+
+  Linking design 'minisoc_top'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (17 designs)              minisoc_top.db, etc
+  saed32rvt_ff1p16vn40c (library) /Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_ff1p16vn40c.db
+
+Information: Summary of messages issued during linking: (LINK-1806)
+No messages were issued during linking.
+1
+# caixas-pretas: preservadas como estão, sem otimização através delas
+set_dont_touch [get_cells {u_mem u_pll}]
+1
+check_design > $OUT/check_design_pre.rpt
+# ----------------------------------------------------------
+# Restrições e compilação
+# ----------------------------------------------------------
+source syn/constraints.sdc
+Warning: Design rule attributes from the driving cell will be set on the port 'rst_n'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'spi_cs_n'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'spi_mosi'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[31]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[30]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[29]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[28]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[27]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[26]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[25]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[24]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[23]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[22]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[21]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[20]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[19]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[18]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[17]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[16]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[15]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[14]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[13]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[12]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[11]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[10]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[9]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[8]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[7]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[6]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[5]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[4]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[3]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[2]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[1]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_data[0]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_wr_en'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[9]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[8]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[7]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[6]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[5]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[4]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[3]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[2]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[1]'. (UID-401)
+Warning: Design rule attributes from the driving cell will be set on the port 'mem_i_addr[0]'. (UID-401)
+1
+# Fios sem atraso RC. Os wire-load models da SAED32 dão a resistência em kΩ,
+# mas o DC a usa na unidade interna (ns/fF = MΩ): o atraso de fio sai 1000x
+# maior (ns em vez de ps), e no corner ff (worst_case_tree) chega a dezenas de
+# ns numa rede de fanout 12. Com este modo o fio não soma atraso, mas a carga
+# dos pinos continua no cálculo do atraso das células.
+set_zero_interconnect_delay_mode true
+Warning: Timer is in zero interconnect delay mode. (TIM-177)
+1
+# hierarquia preservada: área e potência por bloco e equivalência mais simples
+if {[catch {compile_ultra -no_autoungroup} msg]} {
+  puts "compile_ultra indisponível ($msg); usando compile"
+  compile -map_effort high
+}
+Loading db file '/Tools/synopsys/syn/X-2025.06-SP2/libraries/syn/dw_foundation.sldb'
+Information: Failed to find dw_foundation.sldb in the user defined search_path, load it from 'Synopsys Root'. (UISN-70)
+Warning: DesignWare synthetic library dw_foundation.sldb is added to the synthetic_library in the current command. (UISN-40)
+Information: Performing leakage power optimization. (PWR-850)
+CPU Load: 52%, Ram Free: 46 GB, Swap Free: 15 GB, Work Disk Free: 2687 GB, Tmp Disk Free: 77 GB
+Alib files are up-to-date.
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | X-2025.06-DWBB_202506.2 |     *     |
+| Licensed DW Building Blocks        | X-2025.06-DWBB_202506.2 |     *     |
+============================================================================
+
+====================================================================================================
+| Flow Information                                                                                 |
+----------------------------------------------------------------------------------------------------
+| Flow         | Design Compiler WLM                                                               |
+| Command Line | compile_ultra -no_autoungroup                                                     |
+====================================================================================================
+| Design Information                                      | Value                                  |
+====================================================================================================
+| Number of Scenarios                                     | 0                                      |
+| Leaf Cell Count                                         | 78730                                  |
+| Number of User Hierarchies                              | 50                                     |
+| Sequential Cell Count                                   | 3027                                   |
+| Macro Count                                             | 0                                      |
+| Pad Count                                               | 0                                      |
+| Number of Power Domains                                 | 0                                      |
+| Number of Path Groups                                   | 5                                      |
+| Number of VT Class                                      | 1                                      |
+| Number of Clocks                                        | 4                                      |
+| Number of Dont Touch Cells                              | 244                                    |
+| Number of Dont Touch Nets                               | 0                                      |
+| Number of Size Only Cells                               | 1                                      |
+| Design with Target Library Subset (with clock_path)     | false  (false )                        |
+| Design with UPF Data                                    | false                                  |
+====================================================================================================
+Information: Sequential output inversion is enabled.  SVF file must be used for formal verification. (OPT-1208)
+
+Information: There are 266 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+Information: Uniquified 20 instances of design 'minisoc_aes_sbox'. (OPT-1056)
+Information: Uniquified 3 instances of design 'minisoc_aes_add_round_key'. (OPT-1056)
+Information: Uniquified 16 instances of design 'minisoc_aes_inv_sbox'. (OPT-1056)
+  Simplifying Design 'minisoc_top'
+
+Loaded alib file './alib-52/saed32rvt_ff1p16vn40c.db.alib'
+CPU Load: 55%, Ram Free: 46 GB, Swap Free: 15 GB, Work Disk Free: 2687 GB, Tmp Disk Free: 77 GB
+Information: State dependent leakage is now switched from on to off.
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'minisoc_aes_key_exp'
+Information: Added key list 'DesignWare' to design 'minisoc_aes_key_exp'. (DDB-72)
+  Processing 'minisoc_aes_top'
+Information: Added key list 'DesignWare' to design 'minisoc_aes_top'. (DDB-72)
+ Implement Synthetic for 'minisoc_aes_top'.
+  Processing 'minisoc_spi'
+ Implement Synthetic for 'minisoc_spi'.
+Information: Added key list 'DesignWare' to design 'minisoc_spi'. (DDB-72)
+  Processing 'minisoc_aes_inv_mix_columns'
+  Processing 'minisoc_aes_mix_columns'
+  Processing 'minisoc_aes_shift_rows'
+  Processing 'minisoc_aes_sbox_0'
+  Processing 'minisoc_aes_add_round_key_0'
+  Processing 'minisoc_aes_inv_sub_bytes'
+  Processing 'minisoc_aes_sub_bytes'
+  Processing 'minisoc_mem_mux'
+  Processing 'minisoc_aes_inv_shift_rows'
+  Processing 'minisoc_aes_inv_sbox_0'
+  Processing 'minisoc_top'
+ Implement Synthetic for 'minisoc_top'.
+  Processing 'minisoc_aes_dp'
+Information: Added key list 'DesignWare' to design 'minisoc_aes_dp'. (DDB-72)
+CPU Load: 56%, Ram Free: 46 GB, Swap Free: 15 GB, Work Disk Free: 2687 GB, Tmp Disk Free: 77 GB
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+Information: The library cell 'PMT3_RVT' in the library 'saed32rvt_ff1p16vn40c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT2_RVT' in the library 'saed32rvt_ff1p16vn40c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'PMT1_RVT' in the library 'saed32rvt_ff1p16vn40c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT3_RVT' in the library 'saed32rvt_ff1p16vn40c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT2_RVT' in the library 'saed32rvt_ff1p16vn40c' is not characterized for internal power. (PWR-536)
+Information: The library cell 'NMT1_RVT' in the library 'saed32rvt_ff1p16vn40c' is not characterized for internal power. (PWR-536)
+Information: The target library(s) contains cell(s), other than black boxes, that are not characterized for internal power. (PWR-24)
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Mapping Optimizations  (Ultra High effort)
+  -------------------------------
+Information: Added key list 'DesignWare' to design 'minisoc_top'. (DDB-72)
+  Mapping Optimization (Phase 1)
+  Mapping Optimization (Phase 2)
+  Mapping Optimization (Phase 3)
+  Mapping Optimization (Phase 4)
+  Mapping Optimization (Phase 5)
+  Mapping Optimization (Phase 6)
+Information: The register 'sys_cnt_q_reg[4]' is a constant and will be removed. (OPT-1206)
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:01:34  169898.3      0.27     287.2      71.7                           642329935872.0000
+    0:01:34  169882.1      0.27     287.2      71.7                           642292318208.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Constant Register Removal
+  -----------------------------------
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Global Optimizations
+  ------------------------------
+  Numerical Synthesis (Phase 1)
+  Numerical Synthesis (Phase 2)
+  Global Optimization (Phase 1)
+  Global Optimization (Phase 2)
+  Global Optimization (Phase 3)
+  Global Optimization (Phase 4)
+  Global Optimization (Phase 5)
+  Global Optimization (Phase 6)
+  Global Optimization (Phase 7)
+  Global Optimization (Phase 8)
+  Global Optimization (Phase 9)
+  Global Optimization (Phase 10)
+  Global Optimization (Phase 11)
+  Global Optimization (Phase 12)
+  Global Optimization (Phase 13)
+  Global Optimization (Phase 14)
+  Global Optimization (Phase 15)
+  Global Optimization (Phase 16)
+  Global Optimization (Phase 17)
+  Global Optimization (Phase 18)
+  Global Optimization (Phase 19)
+  Global Optimization (Phase 20)
+  Global Optimization (Phase 21)
+  Global Optimization (Phase 22)
+  Global Optimization (Phase 23)
+  Global Optimization (Phase 24)
+  Global Optimization (Phase 25)
+  Global Optimization (Phase 26)
+  Global Optimization (Phase 27)
+  Global Optimization (Phase 28)
+  Global Optimization (Phase 29)
+  Global Optimization (Phase 30)
+  Global Optimization (Phase 31)
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Isolate Ports
+  -----------------------
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+
+  Beginning Delay Optimization
+  ----------------------------
+    0:01:44  115948.6      0.26     111.7    1622.3                           287825920000.0000
+    0:01:44  115948.6      0.26     111.7    1622.3                           287825920000.0000
+    0:01:44  115948.6      0.26     111.7    1622.3                           287825920000.0000
+    0:01:45  114891.6      0.25     111.8    1629.2                           287370477568.0000
+
+Threshold voltage group cell usage:
+>> saed32cell_svt 100.00%
+    0:01:47  114891.6      0.25     111.8    1629.2                           287370477568.0000
+    0:01:47  114876.9      0.25     111.8    1629.2                           287310184448.0000
+
+  Beginning WLM Backend Optimization
+  --------------------------------------
+    0:01:51  114690.9      0.25     113.4    1629.1                           284752773120.0000
+    0:01:52  114438.5      0.25     120.6    1618.0                           284143747072.0000
+    0:01:53  114319.8      0.25     122.5    1618.0                           283894480896.0000
+    0:01:54  114230.9      0.25     112.0    1618.0                           283555954688.0000
+    0:01:54  114428.8      0.25     111.5    1574.2                           284956065792.0000
+    0:01:54  114428.8      0.25     111.5    1574.2                           284956065792.0000
+    0:01:54  114428.8      0.25     111.5    1574.2                           284956065792.0000
+    0:01:54  114428.8      0.25     111.5    1574.2                           284956065792.0000
+    0:01:57  111737.5      0.25      65.0    1388.4                           253494788096.0000
+    0:01:57  111737.5      0.25      65.0    1388.4                           253494788096.0000
+    0:01:57  111737.5      0.25      65.0    1388.4                           253494788096.0000
+    0:01:57  111737.5      0.25      65.0    1388.4                           253494788096.0000
+    0:01:57  111737.5      0.25      65.0    1388.4                           253494788096.0000
+    0:01:58  111737.5      0.25      65.0    1388.4                           253494788096.0000
+
+
+  Beginning Design Rule Fixing  (max_transition)  (max_capacitance)
+  ----------------------------
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:01:58  111737.5      0.25      65.0    1388.4                           253494788096.0000
+  Global Optimization (Phase 32)
+  Global Optimization (Phase 33)
+  Global Optimization (Phase 34)
+    0:01:59  112419.8      0.23      64.6       0.0                           257600602112.0000
+    0:02:01  112069.4      0.23      61.2       0.0                           253879992320.0000
+    0:02:01  112069.4      0.23      61.2       0.0                           253879992320.0000
+    0:02:02  112069.4      0.23      61.2       0.0                           253879992320.0000
+    0:02:02  112069.4      0.23      61.2       0.0                           253879992320.0000
+    0:02:02  112069.4      0.23      61.2       0.0                           253879992320.0000
+    0:02:02  112069.4      0.23      61.2       0.0                           253879992320.0000
+
+                                  TOTAL                                                
+   ELAPSED            WORST NEG   SETUP    DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:02:03  112069.4      0.23      61.2       0.0                           253879992320.0000
+    0:02:09  109262.6      0.23      59.4       0.0                           221534404608.0000
+    0:02:09  109262.6      0.23      59.4       0.0                           221534404608.0000
+    0:02:11  109299.2      0.23      59.0       0.0                           221794664448.0000
+    0:02:12  109128.2      0.23      57.4       0.0                           221330751488.0000
+    0:02:13  109066.9      0.23      57.4       0.0                           221229662208.0000
+    0:02:14  108889.0      0.23      70.1       0.0                           218757201920.0000
+    0:02:14  108882.2      0.23      70.1       0.0                           218734772224.0000
+    0:02:14  108882.2      0.23      70.1       0.0                           218734772224.0000
+    0:02:14  108882.2      0.23      70.1       0.0                           218734772224.0000
+    0:02:14  108882.2      0.23      70.1       0.0                           218734772224.0000
+    0:02:14  108882.2      0.23      70.1       0.0                           218734772224.0000
+    0:02:15  108882.2      0.23      70.1       0.0                           218734772224.0000
+    0:02:15  108882.2      0.23      70.1       0.0                           218734772224.0000
+    0:02:15  108882.2      0.23      70.1       0.0                           218734772224.0000
+    0:02:15  108882.2      0.23      70.1       0.0                           218734772224.0000
+    0:02:15  108882.2      0.23      70.1       0.0                           218734772224.0000
+    0:02:15  108882.2      0.23      70.1       0.0                           218734772224.0000
+    0:02:15  108882.2      0.23      70.1       0.0                           218734772224.0000
+    0:02:15  108882.2      0.23      70.1       0.0                           218734772224.0000
+    0:02:15  108914.9      0.23      70.1       0.0                           218990772224.0000
+    0:02:15  108914.9      0.23      70.1       0.0                           218990772224.0000
+    0:02:15  108914.9      0.23      70.1       0.0                           218990772224.0000
+    0:02:16  108914.4      0.23      70.1       0.0                           218984480768.0000
+CPU Load: 55%, Ram Free: 45 GB, Swap Free: 15 GB, Work Disk Free: 2687 GB, Tmp Disk Free: 77 GB
+Loading db file '/Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_ff1p16vn40c.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+Warning: Design 'minisoc_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+     Net 'u_aes/u_dp/i_clk': 2470 load(s), 1 driver(s)
+Information: State dependent leakage is now switched from off to on.
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated black box outputs. (PWR-428)
+CPU Load: 54%, Ram Free: 45 GB, Swap Free: 15 GB, Work Disk Free: 2687 GB, Tmp Disk Free: 77 GB
+Information: Total number of MV cells in the design.
+----------------------------------------------------------------------------------------------------
+ MV Cells                                           Total Number                                   
+----------------------------------------------------------------------------------------------------
+ Level Shifter:                                     0                                             
+ Enable Level Shifter:                              0                                             
+ Isolation Cell:                                    0                                             
+ Retention Cell:                                    0                                             
+ Retention Clamp Cell:                              0                                             
+ Switch Cell:                                       0                                             
+ Always-On Cell:                                    0                                             
+ Repeater Cell:                                     0                                             
+
+----------------------------------------------------------------------------------------------------
+Unmapped MV Cells 
+----------------------------------------------------------------------------------------------------
+0 Isolation Cells are unmapped 
+0 Retention Clamp Cells are unmapped 
+----------------------------------------------------------------------------------------------------
+# ----------------------------------------------------------
+# Relatórios
+# ----------------------------------------------------------
+check_design                                   > $OUT/check_design.rpt
+report_qor                                     > $OUT/qor.rpt
+report_area -hierarchy                         > $OUT/area.rpt
+report_reference -hierarchy                    > $OUT/reference.rpt
+report_timing -delay_type max -max_paths 10 -nworst 1 -input_pins -nets \
+                                               > $OUT/timing_max.rpt
+report_timing -delay_type min -max_paths 5     > $OUT/timing_min.rpt
+report_constraint -all_violators               > $OUT/violators.rpt
+report_clock -attributes                       > $OUT/clocks.rpt
+report_power -hierarchy                        > $OUT/power.rpt
+report_clock_gating                            > $OUT/clock_gating.rpt
+# latches: o critério de aceite exige zero
+set latches [all_registers -level_sensitive]
+set fd [open $OUT/latches.rpt w]
+file15
+puts $fd "Latches inferidos: [sizeof_collection $latches]"
+foreach_in_collection l $latches { puts $fd [get_object_name $l] }
+close $fd
+# ----------------------------------------------------------
+# Saídas
+# ----------------------------------------------------------
+change_names -rules verilog -hierarchy
+Warning: The specified replacement character (_) is conflicting with the specified allowed or restricted character.   (UCN-4)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[127]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[126]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[125]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[124]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[123]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[122]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[121]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[120]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[119]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[118]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[117]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[116]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[115]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[114]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[113]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[112]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[111]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[110]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[109]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[108]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[107]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[106]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[105]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[104]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[103]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[102]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[101]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[100]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[99]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[98]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[97]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[96]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[95]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[94]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[93]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[92]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[91]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[90]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[89]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[88]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[87]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[86]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[85]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[84]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[83]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[82]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[81]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[80]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[79]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[78]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[77]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[76]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[75]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[74]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[73]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[72]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[71]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[70]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[69]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[68]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[67]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[66]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[65]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[64]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[63]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[62]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[61]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[60]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[59]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[58]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[57]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[56]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[55]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[54]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[53]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[52]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[51]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[50]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[49]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[48]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[47]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[46]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[45]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[44]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[43]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[42]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[41]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[40]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[39]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[38]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[37]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[36]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[35]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[34]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[33]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[32]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[31]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[30]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[29]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[28]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[27]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[26]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[25]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[24]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[23]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[22]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[21]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[20]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[19]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[18]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[17]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[16]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[15]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[14]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[13]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[12]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[11]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[10]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[9]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[8]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[7]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[6]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[5]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[4]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_shift_rows, net 'i_state[0]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[127]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[126]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[125]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[124]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[123]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[122]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[121]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[120]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[119]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[118]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[117]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[116]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[115]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[114]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[113]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[112]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[111]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[110]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[109]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[108]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[107]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[106]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[105]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[104]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[103]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[102]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[101]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[100]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[99]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[98]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[97]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[96]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[95]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[94]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[93]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[92]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[91]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[90]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[89]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[88]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[87]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[86]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[85]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[84]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[83]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[82]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[81]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[80]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[79]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[78]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[77]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[76]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[75]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[74]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[73]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[72]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[71]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[70]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[69]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[68]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[67]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[66]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[65]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[64]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[63]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[62]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[61]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[60]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[59]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[58]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[57]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[56]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[55]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[54]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[53]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[52]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[51]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[50]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[49]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[48]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[47]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[46]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[45]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[44]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[43]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[42]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[41]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[40]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[39]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[38]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[37]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[36]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[35]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[34]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[33]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[32]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[31]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[30]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[29]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[28]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[27]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[26]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[25]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[24]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[23]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[22]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[21]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[20]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[19]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[18]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[17]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[16]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[15]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[14]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[13]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[12]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[11]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[10]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[9]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[8]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[7]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[6]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[5]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[4]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[3]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[2]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[1]' is connecting multiple ports. (UCN-1)
+Warning: In the design minisoc_aes_inv_shift_rows, net 'i_state[0]' is connecting multiple ports. (UCN-1)
+1
+write -format verilog -hierarchy -output $NET/${TOP}_syn.v
+Writing verilog file 'syn/netlist/ff/minisoc_top_syn.v'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+1
+write -format ddc     -hierarchy -output $NET/${TOP}_syn.ddc
+Writing ddc file 'syn/netlist/ff/minisoc_top_syn.ddc'.
+1
+write_sdc $NET/${TOP}_syn.sdc
+1
+set_svf -off
+1
+exit
+
+Memory usage for this session 412 Mbytes.
+Memory usage for this session including child processes 412 Mbytes.
+CPU usage for this session 151 seconds ( 0.04 hours ).
+Elapsed time for this session 154 seconds ( 0.04 hours ).
+
+Thank you...

@@ -1,0 +1,124 @@
+Information: Updating design information... (UID-85)
+Warning: Design 'minisoc_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : qor
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Fri Dec 11 14:54:06 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:               9.00
+  Critical Path Length:          0.33
+  Critical Path Slack:           0.11
+  Critical Path Clk Period:      0.50
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+  Timing Path Group 'mem_clk'
+  -----------------------------------
+  Levels of Logic:               1.00
+  Critical Path Length:          0.07
+  Critical Path Slack:           2.22
+  Critical Path Clk Period:      5.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:         -0.15
+  Total Hold Violation:         -0.45
+  No. of Hold Violations:        3.00
+  -----------------------------------
+
+  Timing Path Group 'spi_sclk'
+  -----------------------------------
+  Levels of Logic:               1.00
+  Critical Path Length:          0.06
+  Critical Path Slack:          11.74
+  Critical Path Clk Period:     40.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:         -0.15
+  Total Hold Violation:        -11.55
+  No. of Hold Violations:       84.00
+  -----------------------------------
+
+  Timing Path Group 'sys_clk'
+  -----------------------------------
+  Levels of Logic:              24.00
+  Critical Path Length:          0.63
+  Critical Path Slack:          -0.23
+  Critical Path Clk Period:      0.50
+  Total Negative Slack:        -70.07
+  No. of Violating Paths:     1537.00
+  Worst Hold Violation:         -0.00
+  Total Hold Violation:         -0.01
+  No. of Hold Violations:        2.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:         50
+  Hierarchical Port Count:       4882
+  Leaf Cell Count:              40559
+  Buf/Inv Cell Count:            7875
+  Buf Cell Count:                 644
+  Inv Cell Count:                7231
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:     37533
+  Sequential Cell Count:         3026
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    88644.411398
+  Noncombinational Area: 20270.017758
+  Buf/Inv Area:          10961.739096
+  Total Buffer Area:          1361.45
+  Total Inverter Area:        9600.29
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:            108914.429156
+  Design Area:          108914.429156
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:         42576
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: srv-microeletronica3
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    1.62
+  Logic Optimization:                 39.76
+  Mapping Optimization:               22.90
+  -----------------------------------------
+  Overall Compile Time:              140.01
+  Overall Compile Wall Clock Time:   141.65
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.23  TNS: 70.07  Number of Violating Paths: 1537
+
+
+  Design (Hold)  WNS: 0.15  TNS: 12.00  Number of Violating Paths: 89
+
+  --------------------------------------------------------------------
+
+
+1

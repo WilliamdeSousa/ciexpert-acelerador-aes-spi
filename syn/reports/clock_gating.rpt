@@ -3,7 +3,7 @@
 Report : clock_gating
 Design : minisoc_top
 Version: X-2025.06-SP2
-Date   : Fri Dec 11 14:34:33 2026
+Date   : Fri Dec 11 15:04:36 2026
 ****************************************
 
 Information: Identification of clock-gating cells has not been performed. Pre-existing clock-gating cells will not be reported. (PWR-947)

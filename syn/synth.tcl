@@ -1,15 +1,26 @@
 # ==========================================================
 # Síntese lógica do minisoc_top (Design Compiler)
 # ==========================================================
-# Uso (na raiz do projeto): make synth
-# Biblioteca: SAED32 RVT, corner típica (tt, 1,05 V, 25 °C).
+# Uso (na raiz do projeto):
+#   make synth      corner típica (tt, 1,05 V, 25 °C): baseline
+#   make synth_ff   corner rápida (ff, 1,16 V, -40 °C): comparação
+# Biblioteca: SAED32 RVT.
 # minisoc_memory e minisoc_pll_mock entram como caixas-pretas.
 
 set LIB_DIR  /Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm
-set LIB_NAME saed32rvt_tt1p05v25c
 set TOP      minisoc_top
-set OUT      syn/reports
-set NET      syn/netlist
+
+# corner pela variável de ambiente CORNER (padrão: tt)
+if {[info exists ::env(CORNER)] && $::env(CORNER) eq "ff"} {
+  set LIB_NAME saed32rvt_ff1p16vn40c
+  set OUT      syn/reports/ff
+  set NET      syn/netlist/ff
+} else {
+  set LIB_NAME saed32rvt_tt1p05v25c
+  set OUT      syn/reports
+  set NET      syn/netlist
+}
+puts "Corner: $LIB_NAME"
 
 file mkdir $OUT $NET syn/work
 
@@ -58,6 +69,13 @@ check_design > $OUT/check_design_pre.rpt
 # Restrições e compilação
 # ----------------------------------------------------------
 source syn/constraints.sdc
+
+# Fios sem atraso RC. Os wire-load models da SAED32 dão a resistência em kΩ,
+# mas o DC a usa na unidade interna (ns/fF = MΩ): o atraso de fio sai 1000x
+# maior (ns em vez de ps), e no corner ff (worst_case_tree) chega a dezenas de
+# ns numa rede de fanout 12. Com este modo o fio não soma atraso, mas a carga
+# dos pinos continua no cálculo do atraso das células.
+set_zero_interconnect_delay_mode true
 
 # hierarquia preservada: área e potência por bloco e equivalência mais simples
 if {[catch {compile_ultra -no_autoungroup} msg]} {

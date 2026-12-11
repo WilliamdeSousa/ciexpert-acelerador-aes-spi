@@ -59,3 +59,4 @@ Requer as ferramentas da Synopsys (VCS, Verdi, Design Compiler e Formality).
 | [05](docs/reports/semana_05.md) | SPI front-end e PLL mock |
 | [06](docs/reports/semana_06.md) | AES engine e memória compartilhada |
 | [07](docs/reports/semana_07.md) | Integração do top-level e RTL v1.0 |
+| [08](docs/reports/semana_08.md) | Síntese inicial (baseline) |

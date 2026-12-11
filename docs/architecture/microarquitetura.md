@@ -75,7 +75,7 @@ O dado lido da memória (`rdata`) vai ao mesmo tempo para a interface externa e 
 ## 4. SPI front-end (`minisoc_spi`)
 
 - **Recepção (domínio `spi_sclk`):** um registrador de deslocamento de 40 bits amostra `spi_mosi` na borda de subida (Mode 0, MSB-first). Um contador de bits é zerado com `spi_cs_n = 1`. Ao 40º bit, o frame é copiado para um registrador de retenção e um bit de toggle é invertido.
-- **Decodificação (domínio `clk`):** o toggle passa por um sincronizador de 2 flip-flops. Uma mudança no bit sincronizado gera um pulso de 1 ciclo, que captura o registrador de retenção. Ele está estável, porque só muda depois de mais 40 bordas de `spi_sclk`. O campo `RWb` decide entre escrita no registrador `ADDR` e pedido de leitura.
+- **Decodificação (domínio `clk`):** o toggle passa por um sincronizador de 2 flip-flops. Uma mudança no bit sincronizado gera um pulso de 1 ciclo, que copia o registrador de retenção para um registrador do domínio `clk`. O registrador de retenção está estável, porque só muda depois de mais 40 bordas de `spi_sclk`. A decodificação usa só a cópia, um ciclo depois: o campo `RWb` decide entre escrita no registrador `ADDR` e pedido de leitura.
 - **Leitura:** o pedido de leitura (1ª transação) guarda o dado do registrador `ADDR` num registrador de saída (`rdata_q`, domínio `clk`). Na 2ª transação, endereçada ao NOP, a resposta ocupa a posição do campo DATA: os bits 39 a 32 saem em 0 e os bits 31 a 0 trazem `rdata_q`. Cada bit é escolhido pelo contador de bits e atualizado em `spi_miso` na borda de descida de `spi_sclk`. Como o primeiro bit é 0, ele já é válido na descida de `spi_cs_n`, sem precisar de uma borda de clock. `rdata_q` só muda ao fim de um pedido de leitura, então fica estável durante a 2ª transação.
 - **START:** a escrita de `START = 1` em AES_CONTROL inverte um bit de toggle, que cruza para o `sys_clk` (seção 7).
 
@@ -179,8 +179,17 @@ stateDiagram-v2
 
 ## 6. Memória e arbitragem
 
-- O Mem Mux seleciona, por `MEM_SEL_AES`, endereço, dado de escrita e write-enable: da interface externa (`0`) ou do AES (`1`).
-- **Clock da memória:** mux de clock sem glitch entre `mem_clk` e `sys_clk`. Ele desliga o clock atual numa borda baixa e só então habilita o outro, com a seleção sincronizada em cada domínio. Isso evita pulsos curtos durante a troca de ownership.
+A memória é dividida em dois módulos:
+
+- `minisoc_memory`: só a matriz 1024 × 32, single-port síncrona e sem reset. Na síntese e na verificação formal, é tratada como caixa-preta.
+- `minisoc_mem_mux`: o Mem Mux da Figura 1 do Block Guide, sintetizado. Seleciona por `MEM_SEL_AES` o endereço, o dado de escrita, o write-enable e o clock: da interface externa (`0`) ou do AES (`1`).
+
+**Mux de clock sem glitch:**
+
+- Cada lado sincroniza, em 2 flip-flops no próprio clock, a seleção e o enable do outro lado. Cada sinal tem o seu sincronizador, e eles só são combinados depois de sincronizados.
+- O enable de cada lado só é liberado na borda de descida, com o clock em 0, e só depois de o outro lado ter desligado o dele.
+- O clock da memória é `(sys_clk & aes_en) | (mem_clk & ext_en)`. Os dois enables nunca ficam em 1 juntos.
+- Endereço, dado e write-enable seguem `aes_en`, e não o `MEM_SEL_AES` diretamente, para trocarem junto com o clock.
 - `MEM_SEL_AES` só deve mudar com o AES ocioso e sem acesso externo em andamento, como manda o Block Guide.
 
 ## 7. Estratégia de CDC
@@ -199,8 +208,15 @@ stateDiagram-v2
 
 ## 8. Sequência de reset
 
-- `rst_n` é assíncrono na ativação e síncrono na liberação: cada domínio tem o seu sincronizador de reset de 2 FF.
+| Domínio | Reset | Liberação |
+|---|---|---|
+| `clk` | `rst_n` | síncrona ao `clk`, por um sincronizador de 2 FF |
+| `mem_clk` (lado externo do Mem Mux) | `rst_n` | síncrona ao `mem_clk`, por um sincronizador de 2 FF |
+| `sys_clk` | `rst_n` **ou** PLL sem lock | sincronizador de 2 FF no `sys_clk` e mais 16 ciclos de `sys_clk` contados no próprio domínio |
+| `spi_sclk` | reset do `clk` e `spi_cs_n` alto | sem sincronizador: o `spi_sclk` só existe durante uma transação |
+
+- **Ativação assíncrona, liberação síncrona:** todos os resets entram em vigor imediatamente, mesmo sem clock, e só são liberados em sincronia com o clock do domínio.
+- **Domínio `sys_clk`:** o reset de entrada é `rst_n & PLL_LOCKED`. Enquanto o PLL não trava, o `sys_clk` está parado e o domínio fica em reset. Depois do lock, a liberação passa por 2 FF e por um contador de 16 ciclos (parâmetro `SYS_RST_CYCLES`), que também é zerado pela saída sincronizada. Se o lock cair, por exemplo ao desabilitar o PLL, o domínio volta ao reset na hora.
 - **Domínio `clk`:** sai do reset logo após `rst_n` subir. O SPI e o PLL ficam disponíveis mesmo sem `sys_clk` (regra de bootstrap).
-- **Domínio `sys_clk`:** fica em reset enquanto `locked = 0`. Depois do lock, o reset é liberado só após 16 ciclos de `sys_clk`, contados por um contador no próprio domínio, para garantir uma inicialização determinística.
-- **Domínio `spi_sclk`:** o contador de bits e o registrador de deslocamento são zerados por `rst_n` e reiniciados a cada `spi_cs_n = 1`.
+- **Domínio `spi_sclk`:** o contador de bits e o MISO também são zerados por `spi_cs_n = 1`. Como o `spi_sclk` fica parado com o barramento ocioso, a liberação do reset não precisa de sincronizador.
 - A memória não tem reset (seção 3 do Block Guide).

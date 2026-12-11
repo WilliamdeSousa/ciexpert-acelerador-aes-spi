@@ -1,0 +1,2388 @@
+
+  -----------------------------------------------------------------------------
+  Report Summary
+  -----------------------------------------------------------------------------
+  Product Info
+    Name    : VC Static Master Shell
+    Version : X-2025.06-SP2 -- Dec 03, 2025
+
+  Report Info
+    Created : Dec 11, 2026  14:17:39
+    Options
+      -include_waived
+
+
+  -----------------------------------------------------------------------------
+  Management Summary
+  -----------------------------------------------------------------------------
+  Stage      Family        Fatals    Errors  Warnings     Infos    Waived
+  -----      ----------  --------  --------  --------  --------  --------
+  INTEGRITY  CLKPROP            0         0         0         1         2
+  SETUP      CLKPROP            0         0         0        12         6
+  SETUP      RESET              0         0         0         1         0
+  SYNC       CTRLPATH           0         0         0        10         0
+  SYNC       DATAPATH           0         0         0        10         0
+  SYNC       UNSYNC             0         0         0         0        20
+  CONV       COMBCONV           0         0         0         0         3
+  CONV       NOCONV             0         0         0         0         1
+  CONV       SEQCONV            0         0         0         0         5
+  -----      ----------  --------  --------  --------  --------  --------
+  Total                         0         0         0        34        37
+
+
+  -----------------------------------------------------------------------------
+  Tree Summary
+  -----------------------------------------------------------------------------
+  Severity  Stage      Tag                                    Count      Waived
+  --------  -----      -------------------------------------  -----  ----------
+  error     CONV       CDC_COHERENCY_ASYNCSRCS_RECONV_COMB        0           2
+  error     CONV       CDC_COHERENCY_ASYNCSRCS_RECONV_SEQ         0           5
+  error     CONV       CDC_COHERENCY_RECONV_COMB                  0           1
+  error     SETUP      SETUP_ASYNC_CLOCK_OVERLAP                  0           1
+  error     SETUP      SETUP_CLOCK_GLITCH                         0           2
+  error     SETUP      SETUP_INPUT_MULTICLOCK_LOAD                0           1
+  error     SETUP      SETUP_PORT_PARTIALLY_CONSTRAINED           0           1
+  error     SYNC       CDC_UNSYNC_ASYNCRESET                      0           3
+  error     SYNC       CDC_UNSYNC_NOSCHEME                        0          17
+  warning   CONV       CDC_COHERENCY_BUS_NOCONV                   0           1
+  warning   INTEGRITY  INTEGRITY_ASYNCRESET_COMBO_MUX             0           2
+  warning   SETUP      SETUP_ASYNC_CLOCK_OVERWRITE                0           1
+  info      INTEGRITY  INTEGRITY_FLOPCONV_CLOCK_GLITCH            1           0
+  info      SETUP      SETUP_CLOCK_PROPAGATED                     4           0
+  info      SETUP      SETUP_PORT_CONSTRAINED                     8           0
+  info      SETUP      SETUP_RESET_PROPAGATED                     1           0
+  info      SYNC       CDC_SYNC_ASYNCRESET                        2           0
+  info      SYNC       CDC_SYNC_CTRL                             10           0
+  info      SYNC       CDC_SYNC_DATA                              8           0
+  --------  -----      -------------------------------------  -----  ----------
+  Total                                                          34          37
+
+
+
+  -----------------------------------------------------------------------------
+  CDC_COHERENCY_ASYNCSRCS_RECONV_COMB  (0 error/2 waived)
+  -----------------------------------------------------------------------------
+  Tag                                                                                 : CDC_COHERENCY_ASYNCSRCS_RECONV_COMB
+  Description                                                                             : Combinational convergence found at [ConvergencePoint]
+  Violation                                                                               : CDC:64
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                                                                          : ASYNC_SRC_CONV
+      ReasonCodeMsg                                                                       : Multiple source signals from different domains converge after synchronization
+  ConvergencePoint                                                                        : u_mem_mux/aes_en_q/D
+  ConvControlPathList
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_mem_mux/aes_oth_q/Q[1]
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_mem_mux/aes_oth_q/Q[0]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : sys_clk
+              ClockObject                                                                 : u_pll/o_sys_clk
+              ClockDomainId                                                               : 4
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_mem_mux/ext_en_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : mem_clk
+                  ClockObject                                                             : mem_clk
+                  ClockDomainId                                                           : 2
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_mem_mux/aes_sel_q/Q[1]
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_mem_mux/aes_sel_q/Q[0]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : sys_clk
+              ClockObject                                                                 : u_pll/o_sys_clk
+              ClockDomainId                                                               : 4
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_spi/mem_sel_aes_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : clk
+                  ClockObject                                                             : clk
+                  ClockDomainId                                                           : 1
+  ContainerInstance                                                                       : minisoc_top
+  Module                                                                                 : minisoc_top
+  Waiver
+    Name                                                                                 : W4_reconv_async_comb
+    Comment                                                                               : Mux de clock: seleção e enable do outro lado sincronizados separadamente; exclusão pela ordem dos enables
+    Filename                                                                              : cdc/cdc_waivers.tcl
+    Line                                                                                 : 35
+    State                                                                                 : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                                                                 : CDC_COHERENCY_ASYNCSRCS_RECONV_COMB
+  Description                                                                             : Combinational convergence found at [ConvergencePoint]
+  Violation                                                                               : CDC:66
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                                                                          : ASYNC_SRC_CONV
+      ReasonCodeMsg                                                                       : Multiple source signals from different domains converge after synchronization
+  ConvergencePoint                                                                        : u_mem_mux/ext_en_q/D
+  ConvControlPathList
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_mem_mux/ext_oth_q/Q[1]
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_mem_mux/ext_oth_q/Q[0]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : mem_clk
+              ClockObject                                                                 : mem_clk
+              ClockDomainId                                                               : 2
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_mem_mux/aes_en_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : sys_clk
+                  ClockObject                                                             : u_pll/o_sys_clk
+                  ClockDomainId                                                           : 4
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_mem_mux/ext_sel_q/Q[1]
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_mem_mux/ext_sel_q/Q[0]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : mem_clk
+              ClockObject                                                                 : mem_clk
+              ClockDomainId                                                               : 2
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_spi/mem_sel_aes_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : clk
+                  ClockObject                                                             : clk
+                  ClockDomainId                                                           : 1
+  ContainerInstance                                                                       : minisoc_top
+  Module                                                                                 : minisoc_top
+  Waiver
+    Name                                                                                 : W4_reconv_async_comb
+    Comment                                                                               : Mux de clock: seleção e enable do outro lado sincronizados separadamente; exclusão pela ordem dos enables
+    Filename                                                                              : cdc/cdc_waivers.tcl
+    Line                                                                                 : 35
+    State                                                                                 : Waived
+
+
+  -----------------------------------------------------------------------------
+  CDC_COHERENCY_ASYNCSRCS_RECONV_SEQ  (0 error/5 waived)
+  -----------------------------------------------------------------------------
+  Tag                                                                                 : CDC_COHERENCY_ASYNCSRCS_RECONV_SEQ
+  Description                                                                             : Sequential convergence found at [ConvergencePoint]
+  Violation                                                                               : CDC:59
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                                                                          : ASYNC_SRC_CONV
+      ReasonCodeMsg                                                                       : Multiple source signals from different domains converge after synchronization
+  ConvergencePoint                                                                        : u_spi/rdata_q/D[1]
+  ConvControlPathList
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_spi/frame_sync_q/Q[1]
+      SeqDepth                                                                            : 1
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_spi/frame_sync_q/Q[0]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : clk
+              ClockObject                                                                 : clk
+              ClockDomainId                                                               : 1
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_spi/frame_tgl_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : spi_sclk
+                  ClockObject                                                             : spi_sclk
+                  ClockDomainId                                                           : 3
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_spi/status_q/Q[2]
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_spi/status_meta_q/Q[2]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : clk
+              ClockObject                                                                 : clk
+              ClockDomainId                                                               : 1
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_aes/done_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : sys_clk
+                  ClockObject                                                             : u_pll/o_sys_clk
+                  ClockDomainId                                                           : 4
+  MaxConvDepth                                                                            : 1
+  ContainerInstance                                                                       : minisoc_top
+  Module                                                                                 : minisoc_top
+  Waiver
+    Name                                                                                 : W4_reconv_async_seq
+    Comment                                                                               : Toggles de frame e START e status: eventos independentes, sem relação de coerência
+    Filename                                                                              : cdc/cdc_waivers.tcl
+    Line                                                                                 : 37
+    State                                                                                 : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                                                                 : CDC_COHERENCY_ASYNCSRCS_RECONV_SEQ
+  Description                                                                             : Sequential convergence found at [ConvergencePoint]
+  Violation                                                                               : CDC:60
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                                                                          : ASYNC_SRC_CONV
+      ReasonCodeMsg                                                                       : Multiple source signals from different domains converge after synchronization
+  ConvergencePoint                                                                        : u_spi/rdata_q/D[2]
+  ConvControlPathList
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_spi/frame_sync_q/Q[1]
+      SeqDepth                                                                            : 1
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_spi/frame_sync_q/Q[0]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : clk
+              ClockObject                                                                 : clk
+              ClockDomainId                                                               : 1
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_spi/frame_tgl_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : spi_sclk
+                  ClockObject                                                             : spi_sclk
+                  ClockDomainId                                                           : 3
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_spi/status_q/Q[3]
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_spi/status_meta_q/Q[3]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : clk
+              ClockObject                                                                 : clk
+              ClockDomainId                                                               : 1
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_aes/error_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : sys_clk
+                  ClockObject                                                             : u_pll/o_sys_clk
+                  ClockDomainId                                                           : 4
+  MaxConvDepth                                                                            : 1
+  ContainerInstance                                                                       : minisoc_top
+  Module                                                                                 : minisoc_top
+  Waiver
+    Name                                                                                 : W4_reconv_async_seq
+    Comment                                                                               : Toggles de frame e START e status: eventos independentes, sem relação de coerência
+    Filename                                                                              : cdc/cdc_waivers.tcl
+    Line                                                                                 : 37
+    State                                                                                 : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                                                                 : CDC_COHERENCY_ASYNCSRCS_RECONV_SEQ
+  Description                                                                             : Sequential convergence found at [ConvergencePoint]
+  Violation                                                                               : CDC:61
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                                                                          : SYNC_SRC_CONV
+      ReasonCodeMsg                                                                       : Source signals from same domain converge after synchronization
+    ReasonInfo
+      ReasonCode                                                                          : ASYNC_SRC_CONV
+      ReasonCodeMsg                                                                       : Multiple source signals from different domains converge after synchronization
+  ConvergencePoint                                                                        : u_spi/rdata_q/D[3]
+  ConvControlPathList
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_spi/frame_sync_q/Q[1]
+      SeqDepth                                                                            : 1
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_spi/frame_sync_q/Q[0]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : clk
+              ClockObject                                                                 : clk
+              ClockDomainId                                                               : 1
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_spi/frame_tgl_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : spi_sclk
+                  ClockObject                                                             : spi_sclk
+                  ClockDomainId                                                           : 3
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_spi/status_q/Q[12:4]
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_spi/status_meta_q/Q[12:4]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : clk
+              ClockObject                                                                 : clk
+              ClockDomainId                                                               : 1
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_aes/blocks_done_gray_q/Q[8:0]
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : sys_clk
+                  ClockObject                                                             : u_pll/o_sys_clk
+                  ClockDomainId                                                           : 4
+  MaxConvDepth                                                                            : 1
+  ContainerInstance                                                                       : minisoc_top
+  Module                                                                                 : minisoc_top
+  Waiver
+    Name                                                                                 : W4_reconv_async_seq
+    Comment                                                                               : Toggles de frame e START e status: eventos independentes, sem relação de coerência
+    Filename                                                                              : cdc/cdc_waivers.tcl
+    Line                                                                                 : 37
+    State                                                                                 : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                                                                 : CDC_COHERENCY_ASYNCSRCS_RECONV_SEQ
+  Description                                                                             : Sequential convergence found at [ConvergencePoint]
+  Violation                                                                               : CDC:62
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                                                                          : ASYNC_SRC_CONV
+      ReasonCodeMsg                                                                       : Multiple source signals from different domains converge after synchronization
+  ConvergencePoint                                                                        : u_spi/rdata_q/D[0]
+  ConvControlPathList
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_spi/frame_sync_q/Q[1]
+      SeqDepth                                                                            : 1
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_spi/frame_sync_q/Q[0]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : clk
+              ClockObject                                                                 : clk
+              ClockDomainId                                                               : 1
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_spi/frame_tgl_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : spi_sclk
+                  ClockObject                                                             : spi_sclk
+                  ClockDomainId                                                           : 3
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_spi/status_q/Q[1]
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_spi/status_meta_q/Q[1]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : clk
+              ClockObject                                                                 : clk
+              ClockDomainId                                                               : 1
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_aes/busy_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : sys_clk
+                  ClockObject                                                             : u_pll/o_sys_clk
+                  ClockDomainId                                                           : 4
+  MaxConvDepth                                                                            : 1
+  ContainerInstance                                                                       : minisoc_top
+  Module                                                                                 : minisoc_top
+  Waiver
+    Name                                                                                 : W4_reconv_async_seq
+    Comment                                                                               : Toggles de frame e START e status: eventos independentes, sem relação de coerência
+    Filename                                                                              : cdc/cdc_waivers.tcl
+    Line                                                                                 : 37
+    State                                                                                 : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                                                                 : CDC_COHERENCY_ASYNCSRCS_RECONV_SEQ
+  Description                                                                             : Sequential convergence found at [ConvergencePoint]
+  Violation                                                                               : CDC:65
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                                                                          : SYNC_SRC_CONV
+      ReasonCodeMsg                                                                       : Source signals from same domain converge after synchronization
+    ReasonInfo
+      ReasonCode                                                                          : ASYNC_SRC_CONV
+      ReasonCodeMsg                                                                       : Multiple source signals from different domains converge after synchronization
+  ConvergencePoint                                                                        : u_mem_mux/o_mem_wr_en
+  ConvControlPathList
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_aes/start_sync_q/Q[1]
+      SeqDepth                                                                            : 1
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_aes/start_sync_q/Q[0]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : sys_clk
+              ClockObject                                                                 : u_pll/o_sys_clk
+              ClockDomainId                                                               : 4
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_spi/start_tgl_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : clk
+                  ClockObject                                                             : clk
+                  ClockDomainId                                                           : 1
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_mem_mux/aes_oth_q/Q[1]
+      SeqDepth                                                                            : 1
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_mem_mux/aes_oth_q/Q[0]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : sys_clk
+              ClockObject                                                                 : u_pll/o_sys_clk
+              ClockDomainId                                                               : 4
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_mem_mux/ext_en_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : mem_clk
+                  ClockObject                                                             : mem_clk
+                  ClockDomainId                                                           : 2
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_mem_mux/aes_sel_q/Q[1]
+      SeqDepth                                                                            : 1
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_mem_mux/aes_sel_q/Q[0]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : sys_clk
+              ClockObject                                                                 : u_pll/o_sys_clk
+              ClockDomainId                                                               : 4
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_spi/mem_sel_aes_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : clk
+                  ClockObject                                                             : clk
+                  ClockDomainId                                                           : 1
+  MaxConvDepth                                                                            : 1
+  ContainerInstance                                                                       : minisoc_top
+  Module                                                                                 : minisoc_top
+  Waiver
+    Name                                                                                 : W4_reconv_async_seq
+    Comment                                                                               : Toggles de frame e START e status: eventos independentes, sem relação de coerência
+    Filename                                                                              : cdc/cdc_waivers.tcl
+    Line                                                                                 : 37
+    State                                                                                 : Waived
+
+
+  -----------------------------------------------------------------------------
+  CDC_COHERENCY_RECONV_COMB  (0 error/1 waived)
+  -----------------------------------------------------------------------------
+  Tag                                                                                 : CDC_COHERENCY_RECONV_COMB
+  Description                                                                             : Combinational convergence found at [ConvergencePoint]
+  Violation                                                                               : CDC:58
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                                                                          : SYNC_SRC_CONV
+      ReasonCodeMsg                                                                       : Source signals from same domain converge after synchronization
+  ConvergencePoint                                                                        : u_spi/blocks_done[0]
+  ConvControlPathList
+    ConvergingControlPath
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_spi/status_q/Q[12:4]
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_spi/status_meta_q/Q[12:4]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : clk
+              ClockObject                                                                 : clk
+              ClockDomainId                                                               : 1
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_aes/blocks_done_gray_q/Q[8:0]
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : sys_clk
+                  ClockObject                                                             : u_pll/o_sys_clk
+                  ClockDomainId                                                           : 4
+  ContainerInstance                                                                       : minisoc_top
+  Module                                                                                 : minisoc_top
+  Waiver
+    Name                                                                                 : W4_reconv_status
+    Comment                                                                               : Status amostrado; BLOCKS_DONE em Gray
+    Filename                                                                              : cdc/cdc_waivers.tcl
+    Line                                                                                 : 31
+    State                                                                                 : Waived
+
+
+  -----------------------------------------------------------------------------
+  CDC_UNSYNC_ASYNCRESET  (0 error/3 waived)
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_ASYNCRESET
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:69
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : RST_ASYNC_DEASSERTION
+      ReasonCodeMsg                           : [ERROR] Asynchronous reset deassertion
+    ReasonInfo
+      ReasonCode                              : NO_SYNC_METHOD
+      ReasonCodeMsg                           : [ERROR] Enable Criteria not satisfied, no valid qualifier
+  SrcObject                                   : clk_rst_q/Q[1]
+  DestObject                                  : u_spi/bit_cnt_q/Q[5:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : spi_sclk
+      ClockObject                             : spi_sclk
+      ClockDomainId                           : 3
+  SrcObjectType                               : flop
+  AllSrcResets
+    SrcResetInfo
+      ResetName                               : rst_n
+      ResetObject                             : rst_n
+  DestObjectType                              : Reset pin of flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W3_spi_reset
+    Comment                                   : spi_sclk parado na liberação do reset (barramento ocioso)
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 24
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_ASYNCRESET
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:70
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : RST_ASYNC_DEASSERTION
+      ReasonCodeMsg                           : [ERROR] Asynchronous reset deassertion
+    ReasonInfo
+      ReasonCode                              : NO_SYNC_METHOD
+      ReasonCodeMsg                           : [ERROR] Enable Criteria not satisfied, no valid qualifier
+  SrcObject                                   : clk_rst_q/Q[1]
+  DestObject                                  : u_spi/miso_q/Q
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : spi_sclk
+      ClockObject                             : spi_sclk
+      ClockDomainId                           : 3
+  SrcObjectType                               : flop
+  AllSrcResets
+    SrcResetInfo
+      ResetName                               : rst_n
+      ResetObject                             : rst_n
+  DestObjectType                              : Reset pin of flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W3_spi_reset
+    Comment                                   : spi_sclk parado na liberação do reset (barramento ocioso)
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 24
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_ASYNCRESET
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:71
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : RST_ASYNC_DEASSERTION
+      ReasonCodeMsg                           : [ERROR] Asynchronous reset deassertion
+    ReasonInfo
+      ReasonCode                              : NFF_SYNC_AND_DST_CLK_DOMAIN_DIFF
+      ReasonCodeMsg                           : [ERROR] Clock domain difference between destination flop and synchronizer flop
+  SrcObject                                   : clk_rst_q/Q[1]
+  DestObject                                  : u_spi/frame_tgl_q/Q
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : spi_sclk
+      ClockObject                             : spi_sclk
+      ClockDomainId                           : 3
+  SrcObjectType                               : flop
+  AllSrcResets
+    SrcResetInfo
+      ResetName                               : rst_n
+      ResetObject                             : rst_n
+  DestObjectType                              : Reset pin of flop
+  SyncObject                                  : u_spi/frame_sync_q/Q[0]
+  SyncDepth                                   : 2
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W3_spi_reset
+    Comment                                   : spi_sclk parado na liberação do reset (barramento ocioso)
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 24
+    State                                     : Waived
+
+
+  -----------------------------------------------------------------------------
+  CDC_UNSYNC_NOSCHEME  (0 error/17 waived)
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:24
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : NO_SYNC_METHOD
+      ReasonCodeMsg                           : [ERROR] Enable Criteria not satisfied, no valid qualifier
+  SrcObject                                   : u_mem/rdata_q/Q[31:0]
+  DestObject                                  : u_aes/in_q/Q[127:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_rdata
+    Comment                                   : Dado lido da memória: gerado pelo clock do dono do porto e lido só pelo dono
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 11
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:40
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : NO_SYNC_METHOD
+      ReasonCodeMsg                           : [ERROR] Enable Criteria not satisfied, no valid qualifier
+  SrcObject                                   : u_mem/rdata_q/Q[31:0]
+  DestObject                                  : mem_o_data[31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+  SrcObjectType                               : flop
+  DestObjectType                              : primary output
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_rdata
+    Comment                                   : Dado lido da memória: gerado pelo clock do dono do porto e lido só pelo dono
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 11
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:43
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : NO_SYNC_METHOD
+      ReasonCodeMsg                           : [ERROR] Enable Criteria not satisfied, no valid qualifier
+  SrcObject                                   : u_spi/rdata_q/Q[31:0]
+  DestObject                                  : u_spi/miso_q/Q
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : spi_sclk
+      ClockObject                             : spi_sclk
+      ClockDomainId                           : 3
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  ContainerInstance                           : u_spi
+  Module                                      : minisoc_spi
+  Waiver
+    Name                                      : W2_spi_rdata
+    Comment                                   : rdata_q estável durante a 2ª transação SPI por protocolo
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 17
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:44
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SRC_CONVERGES_ASYNC_SRC
+      ReasonCodeMsg                           : [ERROR] Source converges with another asynchronous source
+  SrcObject                                   : u_aes/word_q/Q[1:0]
+  DestObject                                  : u_mem/mem_q/Q[0:1023][31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_port_ext
+    Comment                                   : Porto da memória: posse exclusiva por MEM_SEL_AES, clock do dono via mux sem glitch
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 8
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:45
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SRC_CONVERGES_ASYNC_SRC
+      ReasonCodeMsg                           : [ERROR] Source converges with another asynchronous source
+  SrcObject                                   : u_aes/out_q/Q[127:0]
+  DestObject                                  : u_mem/mem_q/Q[0:1023][31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_port_ext
+    Comment                                   : Porto da memória: posse exclusiva por MEM_SEL_AES, clock do dono via mux sem glitch
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 8
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:46
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SRC_CONVERGES_ASYNC_SRC
+      ReasonCodeMsg                           : [ERROR] Source converges with another asynchronous source
+  SrcObject                                   : mem_i_addr[9:0]
+  DestObject                                  : u_mem/rdata_q/Q[31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : primary input
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_port_ext
+    Comment                                   : Porto da memória: posse exclusiva por MEM_SEL_AES, clock do dono via mux sem glitch
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 8
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:47
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SRC_CONVERGES_ASYNC_SRC
+      ReasonCodeMsg                           : [ERROR] Source converges with another asynchronous source
+  SrcObject                                   : mem_i_wr_en
+  DestObject                                  : u_mem/mem_q/Q[0:1023][31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : primary input
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_port_ext
+    Comment                                   : Porto da memória: posse exclusiva por MEM_SEL_AES, clock do dono via mux sem glitch
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 8
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:48
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SRC_CONVERGES_ASYNC_SRC
+      ReasonCodeMsg                           : [ERROR] Source converges with another asynchronous source
+  SrcObject                                   : mem_i_addr[9:0]
+  DestObject                                  : u_mem/mem_q/Q[0:1023][31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : primary input
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_port_ext
+    Comment                                   : Porto da memória: posse exclusiva por MEM_SEL_AES, clock do dono via mux sem glitch
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 8
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:49
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SRC_CONVERGES_ASYNC_SRC
+      ReasonCodeMsg                           : [ERROR] Source converges with another asynchronous source
+  SrcObject                                   : u_aes/state_q/Q[2:0]
+  DestObject                                  : u_mem/mem_q/Q[0:1023][31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_port_ext
+    Comment                                   : Porto da memória: posse exclusiva por MEM_SEL_AES, clock do dono via mux sem glitch
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 8
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:50
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SRC_CONVERGES_ASYNC_SRC
+      ReasonCodeMsg                           : [ERROR] Source converges with another asynchronous source
+  SrcObject                                   : mem_i_wr_en
+  DestObject                                  : u_mem/rdata_q/Q[31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : primary input
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_port_ext
+    Comment                                   : Porto da memória: posse exclusiva por MEM_SEL_AES, clock do dono via mux sem glitch
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 8
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:51
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SRC_CONVERGES_ASYNC_SRC
+      ReasonCodeMsg                           : [ERROR] Source converges with another asynchronous source
+  SrcObject                                   : u_aes/blk_q/Q[7:0]
+  DestObject                                  : u_mem/rdata_q/Q[31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_port_ext
+    Comment                                   : Porto da memória: posse exclusiva por MEM_SEL_AES, clock do dono via mux sem glitch
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 8
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:52
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SRC_CONVERGES_ASYNC_SRC
+      ReasonCodeMsg                           : [ERROR] Source converges with another asynchronous source
+  SrcObject                                   : u_mem_mux/aes_en_q/Q
+  DestObject                                  : u_mem/rdata_q/Q[31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_port_ext
+    Comment                                   : Porto da memória: posse exclusiva por MEM_SEL_AES, clock do dono via mux sem glitch
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 8
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:53
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SRC_CONVERGES_ASYNC_SRC
+      ReasonCodeMsg                           : [ERROR] Source converges with another asynchronous source
+  SrcObject                                   : u_mem_mux/aes_en_q/Q
+  DestObject                                  : u_mem/mem_q/Q[0:1023][31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_port_ext
+    Comment                                   : Porto da memória: posse exclusiva por MEM_SEL_AES, clock do dono via mux sem glitch
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 8
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:54
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SRC_CONVERGES_ASYNC_SRC
+      ReasonCodeMsg                           : [ERROR] Source converges with another asynchronous source
+  SrcObject                                   : mem_i_data[31:0]
+  DestObject                                  : u_mem/mem_q/Q[0:1023][31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : primary input
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_port_ext
+    Comment                                   : Porto da memória: posse exclusiva por MEM_SEL_AES, clock do dono via mux sem glitch
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 8
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:55
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SRC_CONVERGES_ASYNC_SRC
+      ReasonCodeMsg                           : [ERROR] Source converges with another asynchronous source
+  SrcObject                                   : u_aes/word_q/Q[1:0]
+  DestObject                                  : u_mem/rdata_q/Q[31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_port_ext
+    Comment                                   : Porto da memória: posse exclusiva por MEM_SEL_AES, clock do dono via mux sem glitch
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 8
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:56
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SRC_CONVERGES_ASYNC_SRC
+      ReasonCodeMsg                           : [ERROR] Source converges with another asynchronous source
+  SrcObject                                   : u_aes/state_q/Q[2:0]
+  DestObject                                  : u_mem/rdata_q/Q[31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_port_ext
+    Comment                                   : Porto da memória: posse exclusiva por MEM_SEL_AES, clock do dono via mux sem glitch
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 8
+    State                                     : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_UNSYNC_NOSCHEME
+  Description                                 : No synchronization scheme found between [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:57
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SRC_CONVERGES_ASYNC_SRC
+      ReasonCodeMsg                           : [ERROR] Source converges with another asynchronous source
+  SrcObject                                   : u_aes/blk_q/Q[7:0]
+  DestObject                                  : u_mem/mem_q/Q[0:1023][31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+  Waiver
+    Name                                      : W1_mem_port_ext
+    Comment                                   : Porto da memória: posse exclusiva por MEM_SEL_AES, clock do dono via mux sem glitch
+    Filename                                  : cdc/cdc_waivers.tcl
+    Line                                      : 8
+    State                                     : Waived
+
+
+  -----------------------------------------------------------------------------
+  SETUP_ASYNC_CLOCK_OVERLAP  (0 error/1 waived)
+  -----------------------------------------------------------------------------
+  Tag                 : SETUP_ASYNC_CLOCK_OVERLAP
+  Description         : Two or more clocks from different domains overlap
+  Violation           : CDC:2
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode      : MULT_ASYNC_CLKGATE
+      ReasonCodeMsg   : Multiple asynchronous clocks reaching logic gate.
+  CompositeClk        : u_mem_mux/o_mem_clk
+  SdcClkList
+    Clock
+      ClkName         : mem_clk
+      ClkType         : SDC_CLOCK
+      ClkRootList
+        ClkRoot       : mem_clk
+    Clock
+      ClkName         : sys_clk
+      ClkType         : SDC_CLOCK
+      ClkRootList
+        ClkRoot       : u_pll/o_sys_clk
+  ContainerInstance   : minisoc_top
+  Module              : minisoc_top
+  GateType            : NON_GLITCH_FREE_RTL
+  Waiver
+    Name              : W5_clock_overlap
+    Comment           : Mux de clock da memória: enables mutuamente exclusivos
+    Filename          : cdc/cdc_waivers.tcl
+    Line              : 45
+    State             : Waived
+
+
+  -----------------------------------------------------------------------------
+  SETUP_CLOCK_GLITCH  (0 error/2 waived)
+  -----------------------------------------------------------------------------
+  Tag                            : SETUP_CLOCK_GLITCH
+  Description                    : Asynchronous source [NetName] converges with different domain clock(s) at [ConvergencePoint]
+  Violation                      : CDC:18
+  NetName                        : u_mem_mux/aes_en_q/Q
+  ConvergencePoint               : u_mem_mux/o_mem_clk
+  Clocks
+    SdcClockInfo
+      SdcClkName                 : mem_clk
+      ClkRoot                    : mem_clk
+    SdcClockInfo
+      SdcClkName                 : sys_clk
+      ClkRoot                    : u_pll/o_sys_clk
+  ContainerInstance              : minisoc_top
+  Module                         : minisoc_top
+  Waiver
+    Name                         : W5_clock_glitch
+    Comment                      : Clock gating do PLL e mux de clock da memória com enables na borda de descida
+    Filename                     : cdc/cdc_waivers.tcl
+    Line                         : 43
+    State                        : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                            : SETUP_CLOCK_GLITCH
+  Description                    : Asynchronous source [NetName] converges with different domain clock(s) at [ConvergencePoint]
+  Violation                      : CDC:19
+  NetName                        : u_mem_mux/ext_en_q/Q
+  ConvergencePoint               : u_mem_mux/o_mem_clk
+  Clocks
+    SdcClockInfo
+      SdcClkName                 : mem_clk
+      ClkRoot                    : mem_clk
+    SdcClockInfo
+      SdcClkName                 : sys_clk
+      ClkRoot                    : u_pll/o_sys_clk
+  ContainerInstance              : minisoc_top
+  Module                         : minisoc_top
+  Waiver
+    Name                         : W5_clock_glitch
+    Comment                      : Clock gating do PLL e mux de clock da memória com enables na borda de descida
+    Filename                     : cdc/cdc_waivers.tcl
+    Line                         : 43
+    State                        : Waived
+
+
+  -----------------------------------------------------------------------------
+  SETUP_INPUT_MULTICLOCK_LOAD  (0 error/1 waived)
+  -----------------------------------------------------------------------------
+  Tag                            : SETUP_INPUT_MULTICLOCK_LOAD
+  Description                    : Primary input signal [PortName] is sampled by multiple clock-domains
+  Violation                      : CDC:17
+  PortName                       : rst_n
+  ClockedInstanceList
+    ClockedInstance
+      ClockName                  : clk
+      ClockDomainId              : 1
+      InstanceName               : clk_rst_q
+      InstanceType               : flip-flop
+    ClockedInstance
+      ClockName                  : mem_clk
+      ClockDomainId              : 2
+      InstanceName               : mem_rst_q
+      InstanceType               : flip-flop
+  ContainerInstance              : minisoc_top
+  Module                         : minisoc_top
+  Waiver
+    Name                         : W5_rst_multiclock
+    Comment                      : rst_n vai ao sincronizador de reset de cada domínio
+    Filename                     : cdc/cdc_waivers.tcl
+    Line                         : 47
+    State                        : Waived
+
+
+  -----------------------------------------------------------------------------
+  SETUP_PORT_PARTIALLY_CONSTRAINED  (0 error/1 waived)
+  -----------------------------------------------------------------------------
+  Tag                       : SETUP_PORT_PARTIALLY_CONSTRAINED
+  Description               : Port [PortName] is partially constrained
+  Violation                 : CDC:9
+  PortName                  : rst_n
+  Direction                 : Input
+  Status                    : Partially constrained
+  ConstraintInfoList
+    ConstraintInfo
+      SDCConstraintName     : create_reset
+      FileName              : cdc/cdc.tcl
+      LineNumber            : 34
+  PotentialSourceClockList
+    DataPathSourceClock
+      ClockName             : clk
+      ClockObject           : clk
+    DataPathSourceClock
+      ClockName             : mem_clk
+      ClockObject           : mem_clk
+  Waiver
+    Name                    : W5_rst_port
+    Comment                 : rst_n é assíncrono, sem clock associado
+    Filename                : cdc/cdc_waivers.tcl
+    Line                    : 49
+    State                   : Waived
+
+
+  -----------------------------------------------------------------------------
+  CDC_COHERENCY_BUS_NOCONV  (0 warning/1 waived)
+  -----------------------------------------------------------------------------
+  Tag                                                                                 : CDC_COHERENCY_BUS_NOCONV
+  Description                                                                             : Control synchronized bits of same destination vector signal not checked for presence of gray encoder
+  Violation                                                                               : CDC:63
+  DestInfo
+    DestObject                                                                            : u_spi/status_meta_q
+    DestClockInfoList
+      DestClockInfo
+        ClockName                                                                         : clk
+        ClockObject                                                                       : clk
+        ClockDomainId                                                                     : 1
+  NoConvControlPathList
+    NoConvControlPathInfo
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_spi/status_q/Q[12:4]
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_spi/status_meta_q/Q[12:4]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : clk
+              ClockObject                                                                 : clk
+              ClockDomainId                                                               : 1
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_aes/blocks_done_gray_q/Q[8:0]
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : sys_clk
+                  ClockObject                                                             : u_pll/o_sys_clk
+                  ClockDomainId                                                           : 4
+    NoConvControlPathInfo
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_spi/status_q/Q[3]
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_spi/status_meta_q/Q[3]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : clk
+              ClockObject                                                                 : clk
+              ClockDomainId                                                               : 1
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_aes/error_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : sys_clk
+                  ClockObject                                                             : u_pll/o_sys_clk
+                  ClockDomainId                                                           : 4
+    NoConvControlPathInfo
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_spi/status_q/Q[1]
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_spi/status_meta_q/Q[1]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : clk
+              ClockObject                                                                 : clk
+              ClockDomainId                                                               : 1
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_aes/busy_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : sys_clk
+                  ClockObject                                                             : u_pll/o_sys_clk
+                  ClockDomainId                                                           : 4
+    NoConvControlPathInfo
+      Type                                                                                : Control
+      SyncOutput                                                                          : u_spi/status_q/Q[2]
+      DestInfoList
+        DestInfo
+          DestObject                                                                      : u_spi/status_meta_q/Q[2]
+          DestClockInfoList
+            DestClockInfo
+              ClockName                                                                   : clk
+              ClockObject                                                                 : clk
+              ClockDomainId                                                               : 1
+          SrcInfoList
+            SrcInfo
+              SrcObject                                                                   : u_aes/done_q/Q
+              SrcClockInfoList
+                SrcClockInfo
+                  ClockName                                                               : sys_clk
+                  ClockObject                                                             : u_pll/o_sys_clk
+                  ClockDomainId                                                           : 4
+  ContainerInstance                                                                       : minisoc_top
+  Module                                                                                 : minisoc_top
+  Waiver
+    Name                                                                                 : W4_reconv_bus
+    Comment                                                                               : Status amostrado; BLOCKS_DONE em Gray
+    Filename                                                                              : cdc/cdc_waivers.tcl
+    Line                                                                                 : 33
+    State                                                                                 : Waived
+
+
+  -----------------------------------------------------------------------------
+  INTEGRITY_ASYNCRESET_COMBO_MUX  (0 warning/2 waived)
+  -----------------------------------------------------------------------------
+  Tag                 : INTEGRITY_ASYNCRESET_COMBO_MUX
+  Description         : [PinType] pin of [ElemType] element [SeqElement] is driven by [ComboType]
+  Violation           : CDC:21
+  PinType             : Clear
+  ElemType            : sequential
+  SeqElement          : sys_sync_q[0]
+  ComboType           : combinational logic
+  ContainerInstance   : minisoc_top
+  Module              : minisoc_top
+  Waiver
+    Name              : W6_reset_combo
+    Comment           : Resets compostos intencionais: rst & PLL_LOCKED e rst & ~spi_cs_n
+    Filename          : cdc/cdc_waivers.tcl
+    Line              : 56
+    State             : Waived
+
+  -----------------------------------------------------------------------------
+  Tag                 : INTEGRITY_ASYNCRESET_COMBO_MUX
+  Description         : [PinType] pin of [ElemType] element [SeqElement] is driven by [ComboType]
+  Violation           : CDC:22
+  PinType             : Clear
+  ElemType            : sequential
+  SeqElement          : u_spi/miso_q
+  ComboType           : combinational logic
+  ContainerInstance   : u_spi
+  Module              : minisoc_spi
+  Waiver
+    Name              : W6_reset_combo
+    Comment           : Resets compostos intencionais: rst & PLL_LOCKED e rst & ~spi_cs_n
+    Filename          : cdc/cdc_waivers.tcl
+    Line              : 56
+    State             : Waived
+
+
+  -----------------------------------------------------------------------------
+  SETUP_ASYNC_CLOCK_OVERWRITE  (0 warning/1 waived)
+  -----------------------------------------------------------------------------
+  Tag                            : SETUP_ASYNC_CLOCK_OVERWRITE
+  Description                    : User clock propagates to another user clock which has asynchronous relationship with propagating clock
+  Violation                      : CDC:1
+  PrimaryClock
+    ClkName                      : clk
+    ClkRoot                      : clk
+    ConstraintFileLine
+      FileName                   : cdc/cdc.tcl
+      LineNumber                 : 28
+  OverWriteClock
+    ClkName                      : sys_clk
+    ClkRoot                      : u_pll/o_sys_clk
+    ConstraintFileLine
+      FileName                   : cdc/cdc.tcl
+      LineNumber                 : 31
+  ContainerInstance              : minisoc_top
+  Module                         : minisoc_top
+  Waiver
+    Name                         : W6_clock_overwrite
+    Comment                      : sys_clk declarado na saída do PLL mock sobrescreve o clk propagado pelo /1
+    Filename                     : cdc/cdc_waivers.tcl
+    Line                         : 59
+    State                        : Waived
+
+
+  -----------------------------------------------------------------------------
+  CDC_SYNC_ASYNCRESET  (2 infos/0 waived)
+  -----------------------------------------------------------------------------
+  Tag                     : CDC_SYNC_ASYNCRESET
+  Description             : Synchronization scheme found for Async-Reset path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation               : CDC:67
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode          : CONST_DST_INPUT
+      ReasonCodeMsg       : [INFO] Data input of reset synchronizer is constant
+    ReasonInfo
+      ReasonCode          : SYNC_BY_NFF
+      ReasonCodeMsg       : [INFO] Multi Flop Synchronizer detected
+  SrcObject               : u_pll/locked_q/Q
+  DestObject              : sys_sync_q/Q[0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName           : clk
+      ClockObject         : clk
+      ClockDomainId       : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName           : sys_clk
+      ClockObject         : u_pll/o_sys_clk
+      ClockDomainId       : 4
+  SrcObjectType           : flop
+  AllSrcResets
+    SrcResetInfo
+      ResetName           : rst_n
+      ResetObject         : rst_n
+  DestObjectType          : Reset pin of flop
+  SyncObject              : sys_sync_q/Q[1]
+  SyncDepth               : 2
+  ContainerInstance       : minisoc_top
+  Module                  : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                     : CDC_SYNC_ASYNCRESET
+  Description             : Synchronization scheme found for Async-Reset path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation               : CDC:68
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode          : CONST_DST_INPUT
+      ReasonCodeMsg       : [INFO] Data input of reset synchronizer is constant
+    ReasonInfo
+      ReasonCode          : SYNC_BY_NFF
+      ReasonCodeMsg       : [INFO] Multi Flop Synchronizer detected
+  SrcObject               : clk_rst_q/Q[1]
+  DestObject              : sys_sync_q/Q[0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName           : clk
+      ClockObject         : clk
+      ClockDomainId       : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName           : sys_clk
+      ClockObject         : u_pll/o_sys_clk
+      ClockDomainId       : 4
+  SrcObjectType           : flop
+  AllSrcResets
+    SrcResetInfo
+      ResetName           : rst_n
+      ResetObject         : rst_n
+  DestObjectType          : Reset pin of flop
+  SyncObject              : sys_sync_q/Q[1]
+  SyncDepth               : 2
+  ContainerInstance       : minisoc_top
+  Module                  : minisoc_top
+
+
+  -----------------------------------------------------------------------------
+  CDC_SYNC_CTRL  (10 infos/0 waived)
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_CTRL
+  Description                                 : Control synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:26
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_BY_NFF
+      ReasonCodeMsg                           : [INFO] Multi Flop Synchronizer detected
+  SrcObject                                   : u_spi/start_tgl_q/Q
+  DestObject                                  : u_aes/start_sync_q/Q[0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  SyncObject                                  : u_aes/start_sync_q/Q[1]
+  SyncDepth                                   : 2
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_CTRL
+  Description                                 : Control synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:28
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_BY_NFF
+      ReasonCodeMsg                           : [INFO] Multi Flop Synchronizer detected
+  SrcObject                                   : u_mem_mux/ext_en_q/Q
+  DestObject                                  : u_mem_mux/aes_oth_q/Q[0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  SyncObject                                  : u_mem_mux/aes_oth_q/Q[1]
+  SyncDepth                                   : 2
+  ContainerInstance                           : u_mem_mux
+  Module                                      : minisoc_mem_mux
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_CTRL
+  Description                                 : Control synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:31
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_BY_NFF
+      ReasonCodeMsg                           : [INFO] Multi Flop Synchronizer detected
+  SrcObject                                   : u_spi/mem_sel_aes_q/Q
+  DestObject                                  : u_mem_mux/aes_sel_q/Q[0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  SyncObject                                  : u_mem_mux/aes_sel_q/Q[1]
+  SyncDepth                                   : 2
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_CTRL
+  Description                                 : Control synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:34
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_BY_NFF
+      ReasonCodeMsg                           : [INFO] Multi Flop Synchronizer detected
+  SrcObject                                   : u_aes/blocks_done_gray_q/Q[8:0]
+  DestObject                                  : u_spi/status_meta_q/Q[12:4]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  SyncObject                                  : u_spi/status_q/Q[12:4]
+  SyncDepth                                   : 2
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_CTRL
+  Description                                 : Control synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:35
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_BY_NFF
+      ReasonCodeMsg                           : [INFO] Multi Flop Synchronizer detected
+  SrcObject                                   : u_aes/error_q/Q
+  DestObject                                  : u_spi/status_meta_q/Q[3]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  SyncObject                                  : u_spi/status_q/Q[3]
+  SyncDepth                                   : 2
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_CTRL
+  Description                                 : Control synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:36
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_BY_NFF
+      ReasonCodeMsg                           : [INFO] Multi Flop Synchronizer detected
+  SrcObject                                   : u_spi/frame_tgl_q/Q
+  DestObject                                  : u_spi/frame_sync_q/Q[0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : spi_sclk
+      ClockObject                             : spi_sclk
+      ClockDomainId                           : 3
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  SyncObject                                  : u_spi/frame_sync_q/Q[1]
+  SyncDepth                                   : 2
+  ContainerInstance                           : u_spi
+  Module                                      : minisoc_spi
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_CTRL
+  Description                                 : Control synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:37
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_BY_NFF
+      ReasonCodeMsg                           : [INFO] Multi Flop Synchronizer detected
+  SrcObject                                   : u_aes/busy_q/Q
+  DestObject                                  : u_spi/status_meta_q/Q[1]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  SyncObject                                  : u_spi/status_q/Q[1]
+  SyncDepth                                   : 2
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_CTRL
+  Description                                 : Control synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:38
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_BY_NFF
+      ReasonCodeMsg                           : [INFO] Multi Flop Synchronizer detected
+  SrcObject                                   : u_aes/done_q/Q
+  DestObject                                  : u_spi/status_meta_q/Q[2]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  SyncObject                                  : u_spi/status_q/Q[2]
+  SyncDepth                                   : 2
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_CTRL
+  Description                                 : Control synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:41
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_BY_NFF
+      ReasonCodeMsg                           : [INFO] Multi Flop Synchronizer detected
+  SrcObject                                   : u_spi/mem_sel_aes_q/Q
+  DestObject                                  : u_mem_mux/ext_sel_q/Q[0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  SyncObject                                  : u_mem_mux/ext_sel_q/Q[1]
+  SyncDepth                                   : 2
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_CTRL
+  Description                                 : Control synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:42
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_BY_NFF
+      ReasonCodeMsg                           : [INFO] Multi Flop Synchronizer detected
+  SrcObject                                   : u_mem_mux/aes_en_q/Q
+  DestObject                                  : u_mem_mux/ext_oth_q/Q[0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : mem_clk
+      ClockObject                             : mem_clk
+      ClockDomainId                           : 2
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  SyncObject                                  : u_mem_mux/ext_oth_q/Q[1]
+  SyncDepth                                   : 2
+  ContainerInstance                           : u_mem_mux
+  Module                                      : minisoc_mem_mux
+
+
+  -----------------------------------------------------------------------------
+  CDC_SYNC_DATA  (8 infos/0 waived)
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_DATA
+  Description                                 : Data synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:23
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_AT_NON_RECIRC_MUX
+      ReasonCodeMsg                           : [INFO] Data crossing synchronized without MUX recirculation
+    ReasonInfo
+      ReasonCode                              : NFF_USED_AS_QUALIFIER
+      ReasonCodeMsg                           : [INFO] Tool detected multiflop synchronizer used as control path qualifier
+  SrcObject                                   : u_spi/counter_lo_q/Q[31:0]
+  DestObject                                  : u_aes/ctr_q/Q[31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  CtrlPathList
+    CtrlPathInfo
+      SrcObjectList
+        SrcObject                             : u_spi/start_tgl_q/Q
+      DestObject                              : u_aes/start_sync_q/Q[0]
+      SyncObject                              : u_aes/start_sync_q/Q[1]
+      CtrlPathDepth                           : 1
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_DATA
+  Description                                 : Data synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:25
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_AT_RECIRC_MUX
+      ReasonCodeMsg                           : [INFO] Data crossing synchronized using MUX recirculation
+    ReasonInfo
+      ReasonCode                              : NFF_USED_AS_QUALIFIER
+      ReasonCodeMsg                           : [INFO] Tool detected multiflop synchronizer used as control path qualifier
+  SrcObject                                   : u_spi/iv_q/Q[0:3][31:0]
+  DestObject                                  : u_aes/iv_q/Q[127:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  CtrlPathList
+    CtrlPathInfo
+      SrcObjectList
+        SrcObject                             : u_spi/start_tgl_q/Q
+      DestObject                              : u_aes/start_sync_q/Q[0]
+      SyncObject                              : u_aes/start_sync_q/Q[1]
+      CtrlPathDepth                           : 0
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_DATA
+  Description                                 : Data synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:27
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_AT_RECIRC_MUX
+      ReasonCodeMsg                           : [INFO] Data crossing synchronized using MUX recirculation
+    ReasonInfo
+      ReasonCode                              : NFF_USED_AS_QUALIFIER
+      ReasonCodeMsg                           : [INFO] Tool detected multiflop synchronizer used as control path qualifier
+  SrcObject                                   : u_spi/key_q/Q[0:3][31:0]
+  DestObject                                  : u_aes/key_q/Q[127:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  CtrlPathList
+    CtrlPathInfo
+      SrcObjectList
+        SrcObject                             : u_spi/start_tgl_q/Q
+      DestObject                              : u_aes/start_sync_q/Q[0]
+      SyncObject                              : u_aes/start_sync_q/Q[1]
+      CtrlPathDepth                           : 0
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_DATA
+  Description                                 : Data synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:29
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_AT_RECIRC_MUX
+      ReasonCodeMsg                           : [INFO] Data crossing synchronized using MUX recirculation
+    ReasonInfo
+      ReasonCode                              : NFF_USED_AS_QUALIFIER
+      ReasonCodeMsg                           : [INFO] Tool detected multiflop synchronizer used as control path qualifier
+  SrcObject                                   : u_spi/mode_q/Q[2:0]
+  DestObject                                  : u_aes/mode_q/Q[2:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  CtrlPathList
+    CtrlPathInfo
+      SrcObjectList
+        SrcObject                             : u_spi/start_tgl_q/Q
+      DestObject                              : u_aes/start_sync_q/Q[0]
+      SyncObject                              : u_aes/start_sync_q/Q[1]
+      CtrlPathDepth                           : 0
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_DATA
+  Description                                 : Data synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:30
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_AT_RECIRC_MUX
+      ReasonCodeMsg                           : [INFO] Data crossing synchronized using MUX recirculation
+    ReasonInfo
+      ReasonCode                              : NFF_USED_AS_QUALIFIER
+      ReasonCodeMsg                           : [INFO] Tool detected multiflop synchronizer used as control path qualifier
+  SrcObject                                   : u_spi/num_blocks_q/Q[31:0]
+  DestObject                                  : u_aes/num_blocks_q/Q[31:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  CtrlPathList
+    CtrlPathInfo
+      SrcObjectList
+        SrcObject                             : u_spi/start_tgl_q/Q
+      DestObject                              : u_aes/start_sync_q/Q[0]
+      SyncObject                              : u_aes/start_sync_q/Q[1]
+      CtrlPathDepth                           : 0
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_DATA
+  Description                                 : Data synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:32
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_AT_RECIRC_MUX
+      ReasonCodeMsg                           : [INFO] Data crossing synchronized using MUX recirculation
+    ReasonInfo
+      ReasonCode                              : NFF_USED_AS_QUALIFIER
+      ReasonCodeMsg                           : [INFO] Tool detected multiflop synchronizer used as control path qualifier
+  SrcObject                                   : u_spi/decrypt_q/Q
+  DestObject                                  : u_aes/decrypt_q/Q
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  CtrlPathList
+    CtrlPathInfo
+      SrcObjectList
+        SrcObject                             : u_spi/start_tgl_q/Q
+      DestObject                              : u_aes/start_sync_q/Q[0]
+      SyncObject                              : u_aes/start_sync_q/Q[1]
+      CtrlPathDepth                           : 0
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_DATA
+  Description                                 : Data synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:33
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_AT_NON_RECIRC_MUX
+      ReasonCodeMsg                           : [INFO] Data crossing synchronized without MUX recirculation
+    ReasonInfo
+      ReasonCode                              : NFF_USED_AS_QUALIFIER
+      ReasonCodeMsg                           : [INFO] Tool detected multiflop synchronizer used as control path qualifier
+  SrcObject                                   : u_spi/counter_hi_q/Q[31:0]
+  DestObject                                  : u_aes/ctr_q/Q[63:32]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : sys_clk
+      ClockObject                             : u_pll/o_sys_clk
+      ClockDomainId                           : 4
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  CtrlPathList
+    CtrlPathInfo
+      SrcObjectList
+        SrcObject                             : u_spi/start_tgl_q/Q
+      DestObject                              : u_aes/start_sync_q/Q[0]
+      SyncObject                              : u_aes/start_sync_q/Q[1]
+      CtrlPathDepth                           : 1
+  ContainerInstance                           : minisoc_top
+  Module                                      : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                                         : CDC_SYNC_DATA
+  Description                                 : Data synchronization scheme found for CDC path from [SrcObject] to [DestObject], crossing from [SrcClockInfoList] to [DestClockInfoList]
+  Violation                                   : CDC:39
+  ReasonInfoList
+    ReasonInfo
+      ReasonCode                              : SYNC_AT_RECIRC_MUX
+      ReasonCodeMsg                           : [INFO] Data crossing synchronized using MUX recirculation
+    ReasonInfo
+      ReasonCode                              : NFF_USED_AS_QUALIFIER
+      ReasonCodeMsg                           : [INFO] Tool detected multiflop synchronizer used as control path qualifier
+  SrcObject                                   : u_spi/frame_q/Q[39:0]
+  DestObject                                  : u_spi/frame_clk_q/Q[39:0]
+  SrcClockInfoList
+    SrcClockInfo
+      ClockName                               : spi_sclk
+      ClockObject                             : spi_sclk
+      ClockDomainId                           : 3
+  DestClockInfoList
+    DestClockInfo
+      ClockName                               : clk
+      ClockObject                             : clk
+      ClockDomainId                           : 1
+  SrcObjectType                               : flop
+  DestObjectType                              : flop
+  CtrlPathList
+    CtrlPathInfo
+      SrcObjectList
+        SrcObject                             : u_spi/frame_tgl_q/Q
+      DestObject                              : u_spi/frame_sync_q/Q[0]
+      SyncObject                              : u_spi/frame_sync_q/Q[1]
+      CtrlPathDepth                           : 0
+  ContainerInstance                           : u_spi
+  Module                                      : minisoc_spi
+
+
+  -----------------------------------------------------------------------------
+  INTEGRITY_FLOPCONV_CLOCK_GLITCH  (1 info/0 waived)
+  -----------------------------------------------------------------------------
+  Tag               : INTEGRITY_FLOPCONV_CLOCK_GLITCH
+  Description       : Outputs of flip-flops [SourceFlop1] and [SourceFlop2] are converging on flip-flop [ConvFlop] clock pin through combinational logic
+  Violation         : CDC:20
+  SourceFlop1       : u_mem_mux/aes_en_q
+  SourceFlop2       : u_mem_mux/ext_en_q
+  ConvFlop          : u_mem/rdata_q[0]
+  ContainerInstance : minisoc_top
+  Module            : minisoc_top
+
+
+  -----------------------------------------------------------------------------
+  SETUP_CLOCK_PROPAGATED  (4 infos/0 waived)
+  -----------------------------------------------------------------------------
+  Tag                 : SETUP_CLOCK_PROPAGATED
+  Description         : Clock domain [ClkDomainId], consisting of the clock(s) [ClksPropagated], has been inferred by the tool. It reaches to [SeqPinReachable] sequential pin(s)
+  Violation           : CDC:4
+  ClkDomainId         : 3
+  ClksPropagated
+    Clock
+      ClkName         : spi_sclk
+      ClkType         : SDC_CLOCK
+      ClkRootList
+        ClkRoot       : spi_sclk
+  SeqPinReachable     : 177
+  BBoxPinReachable    : 0
+  ContainerInstance   : minisoc_top
+  Module              : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                 : SETUP_CLOCK_PROPAGATED
+  Description         : Clock domain [ClkDomainId], consisting of the clock(s) [ClksPropagated], has been inferred by the tool. It reaches to [SeqPinReachable] sequential pin(s)
+  Violation           : CDC:5
+  ClkDomainId         : 4
+  ClksPropagated
+    Clock
+      ClkName         : sys_clk
+      ClkType         : SDC_CLOCK
+      ClkRootList
+        ClkRoot       : u_pll/o_sys_clk
+  SeqPinReachable     : 70540
+  BBoxPinReachable    : 0
+  ContainerInstance   : minisoc_top
+  Module              : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                 : SETUP_CLOCK_PROPAGATED
+  Description         : Clock domain [ClkDomainId], consisting of the clock(s) [ClksPropagated], has been inferred by the tool. It reaches to [SeqPinReachable] sequential pin(s)
+  Violation           : CDC:6
+  ClkDomainId         : 2
+  ClksPropagated
+    Clock
+      ClkName         : mem_clk
+      ClkType         : SDC_CLOCK
+      ClkRootList
+        ClkRoot       : mem_clk
+  SeqPinReachable     : 65689
+  BBoxPinReachable    : 0
+  ContainerInstance   : minisoc_top
+  Module              : minisoc_top
+
+  -----------------------------------------------------------------------------
+  Tag                 : SETUP_CLOCK_PROPAGATED
+  Description         : Clock domain [ClkDomainId], consisting of the clock(s) [ClksPropagated], has been inferred by the tool. It reaches to [SeqPinReachable] sequential pin(s)
+  Violation           : CDC:7
+  ClkDomainId         : 1
+  ClksPropagated
+    Clock
+      ClkName         : clk
+      ClkType         : SDC_CLOCK
+      ClkRootList
+        ClkRoot       : clk
+  SeqPinReachable     : 994
+  BBoxPinReachable    : 0
+  ContainerInstance   : minisoc_top
+  Module              : minisoc_top
+
+
+  -----------------------------------------------------------------------------
+  SETUP_PORT_CONSTRAINED  (8 infos/0 waived)
+  -----------------------------------------------------------------------------
+  Tag                       : SETUP_PORT_CONSTRAINED
+  Description               : Port [PortName] is fully constrained
+  Violation                 : CDC:8
+  PortName                  : clk
+  Direction                 : Input
+  Status                    : Fully constrained
+  ConstraintInfoList
+    ConstraintInfo
+      SDCConstraintName     : create_clock
+      FileName              : cdc/cdc.tcl
+      LineNumber            : 28
+
+  -----------------------------------------------------------------------------
+  Tag                       : SETUP_PORT_CONSTRAINED
+  Description               : Port [PortName] is fully constrained
+  Violation                 : CDC:10
+  PortName                  : spi_sclk
+  Direction                 : Input
+  Status                    : Fully constrained
+  ConstraintInfoList
+    ConstraintInfo
+      SDCConstraintName     : create_clock
+      FileName              : cdc/cdc.tcl
+      LineNumber            : 29
+
+  -----------------------------------------------------------------------------
+  Tag                       : SETUP_PORT_CONSTRAINED
+  Description               : Port [PortName] is fully constrained
+  Violation                 : CDC:11
+  PortName                  : spi_cs_n
+  Direction                 : Input
+  Status                    : Fully constrained
+  ConstraintInfoList
+    ConstraintInfo
+      SDCConstraintName     : set_input_delay
+      FileName              : cdc/cdc.tcl
+      LineNumber            : 37
+
+  -----------------------------------------------------------------------------
+  Tag                       : SETUP_PORT_CONSTRAINED
+  Description               : Port [PortName] is fully constrained
+  Violation                 : CDC:12
+  PortName                  : spi_mosi
+  Direction                 : Input
+  Status                    : Fully constrained
+  ConstraintInfoList
+    ConstraintInfo
+      SDCConstraintName     : set_input_delay
+      FileName              : cdc/cdc.tcl
+      LineNumber            : 37
+
+  -----------------------------------------------------------------------------
+  Tag                       : SETUP_PORT_CONSTRAINED
+  Description               : Port [PortName] is fully constrained
+  Violation                 : CDC:13
+  PortName                  : mem_clk
+  Direction                 : Input
+  Status                    : Fully constrained
+  ConstraintInfoList
+    ConstraintInfo
+      SDCConstraintName     : create_clock
+      FileName              : cdc/cdc.tcl
+      LineNumber            : 30
+
+  -----------------------------------------------------------------------------
+  Tag                       : SETUP_PORT_CONSTRAINED
+  Description               : Port [PortName] is fully constrained
+  Violation                 : CDC:14
+  PortName                  : mem_i_data[31:0]
+  Direction                 : Input
+  Status                    : Fully constrained
+  ConstraintInfoList
+    ConstraintInfo
+      SDCConstraintName     : set_input_delay
+      FileName              : cdc/cdc.tcl
+      LineNumber            : 39
+
+  -----------------------------------------------------------------------------
+  Tag                       : SETUP_PORT_CONSTRAINED
+  Description               : Port [PortName] is fully constrained
+  Violation                 : CDC:15
+  PortName                  : mem_i_wr_en
+  Direction                 : Input
+  Status                    : Fully constrained
+  ConstraintInfoList
+    ConstraintInfo
+      SDCConstraintName     : set_input_delay
+      FileName              : cdc/cdc.tcl
+      LineNumber            : 39
+
+  -----------------------------------------------------------------------------
+  Tag                       : SETUP_PORT_CONSTRAINED
+  Description               : Port [PortName] is fully constrained
+  Violation                 : CDC:16
+  PortName                  : mem_i_addr[9:0]
+  Direction                 : Input
+  Status                    : Fully constrained
+  ConstraintInfoList
+    ConstraintInfo
+      SDCConstraintName     : set_input_delay
+      FileName              : cdc/cdc.tcl
+      LineNumber            : 39
+
+
+  -----------------------------------------------------------------------------
+  SETUP_RESET_PROPAGATED  (1 info/0 waived)
+  -----------------------------------------------------------------------------
+  Tag               : SETUP_RESET_PROPAGATED
+  Description       : Reset [Reset] reaches to set/reset pin of [SeqPinReachable] sequential(s)
+  Violation         : CDC:3
+  Reset
+    ResetName       : rst_n
+    RstType         : Async
+    RstRootList
+      RstRoot       : rst_n
+  SeqPinReachable   : 538
+  ContainerInstance : minisoc_top
+  Module            : minisoc_top
+

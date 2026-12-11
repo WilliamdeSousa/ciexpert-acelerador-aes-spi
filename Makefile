@@ -28,7 +28,9 @@ RTL_FILES = \
     $(RTL_DIR)/minisoc_aes/minisoc_aes_top.sv \
     $(RTL_DIR)/minisoc_spi/minisoc_spi.sv \
     $(RTL_DIR)/minisoc_pll/minisoc_pll_mock.sv \
-    $(RTL_DIR)/minisoc_mem/minisoc_memory.sv
+    $(RTL_DIR)/minisoc_mem/minisoc_memory.sv \
+    $(RTL_DIR)/minisoc_mem/minisoc_mem_mux.sv \
+    $(RTL_DIR)/minisoc_top.sv
 
 # ==========================================================
 # Arquivos de Testbench
@@ -38,12 +40,13 @@ TB_FILES = \
     $(TB_DIR)/minisoc_aes_round_tb.sv \
     $(TB_DIR)/minisoc_aes_dp_tb.sv \
     $(TB_DIR)/minisoc_spi_pll_tb.sv \
-    $(TB_DIR)/minisoc_aes_top_tb.sv
+    $(TB_DIR)/minisoc_aes_top_tb.sv \
+    $(TB_DIR)/minisoc_top_tb.sv
 
 # ==========================================================
-# Top do testbench (outros: make run TOP=minisoc_spi_pll_tb)
+# Top do testbench (outros: make run TOP=minisoc_aes_top_tb)
 # ==========================================================
-TOP ?= minisoc_aes_top_tb
+TOP ?= minisoc_top_tb
 
 # ==========================================================
 # Flags de Compilação e Simulação (Fluxo Unificado)
@@ -83,6 +86,13 @@ compile:
 # ==========================================================
 run: compile
 	./simv
+
+# ==========================================================
+# Análise de CDC (VC SpyGlass CDC)
+# ==========================================================
+cdc:
+	mkdir -p cdc/reports
+	vc_static_shell -f cdc/cdc.tcl -batch | tee cdc/reports/cdc_run.log
 
 # ==========================================================
 # Abrir ondas no Synopsys Verdi
@@ -151,7 +161,11 @@ clean_sim:
 		*.log \
 		command.log \
 		filename.log \
-		default.svf
+		default.svf \
+		vc_hdrs.h \
+		vcst_rtdb \
+		vcst_*.log \
+		.vcstPref
 
 # ==========================================================
 # Limpeza do Formality
@@ -169,4 +183,4 @@ clean_fm:
 # ==========================================================
 clean: clean_sim clean_synth clean_fm
 
-.PHONY: lint compile run wave synth fm_gen formality clean clean_sim clean_synth clean_fm
+.PHONY: lint compile run cdc wave synth fm_gen formality clean clean_sim clean_synth clean_fm

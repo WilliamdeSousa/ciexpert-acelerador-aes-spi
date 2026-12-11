@@ -1,7 +1,7 @@
 // ==========================================================
 // Testbench de bloco: AES engine com a memória compartilhada
 // ==========================================================
-// minisoc_aes_top e minisoc_memory ligados como no minisoc_top.
+// minisoc_aes_top, minisoc_mem_mux e minisoc_memory ligados como no minisoc_top.
 // A configuração é aplicada direto nas entradas (papel do minisoc_spi),
 // e a memória é carregada e lida pela interface MEMORY DATA.
 // Para cada caso de tb/vectors (gerados por scripts/gen_aes_top_vectors.py):
@@ -63,18 +63,35 @@ module minisoc_aes_top_tb;
     .i_mem_rdata        (rdata)
   );
 
-  minisoc_memory u_mem (
-    .i_rst_n       (rst_n),
+  logic         mem_clk_g;
+  logic [9:0]   port_addr;
+  logic [31:0]  port_data;
+  logic         port_wr_en;
+
+  minisoc_mem_mux u_mem_mux (
     .i_mem_sel_aes (mem_sel_aes),
-    .i_mem_clk     (mem_clk),
-    .i_mem_addr    (mem_addr),
-    .i_mem_data    (mem_data),
-    .i_mem_wr_en   (mem_wr_en),
-    .i_sys_clk     (sys_clk),
+    .i_ext_clk     (mem_clk),
+    .i_ext_rst_n   (rst_n),
+    .i_ext_addr    (mem_addr),
+    .i_ext_data    (mem_data),
+    .i_ext_wr_en   (mem_wr_en),
+    .i_aes_clk     (sys_clk),
+    .i_aes_rst_n   (rst_n),
     .i_aes_addr    (aes_addr),
     .i_aes_data    (aes_data),
     .i_aes_wr_en   (aes_wr_en),
-    .o_rdata       (rdata)
+    .o_mem_clk     (mem_clk_g),
+    .o_mem_addr    (port_addr),
+    .o_mem_data    (port_data),
+    .o_mem_wr_en   (port_wr_en)
+  );
+
+  minisoc_memory u_mem (
+    .i_clk   (mem_clk_g),
+    .i_addr  (port_addr),
+    .i_data  (port_data),
+    .i_wr_en (port_wr_en),
+    .o_data  (rdata)
   );
 
   // ========================================================

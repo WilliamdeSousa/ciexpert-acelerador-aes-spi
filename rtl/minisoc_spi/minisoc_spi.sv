@@ -120,13 +120,28 @@ module minisoc_spi #(
 
   assign frame_valid = frame_sync_q[2] ^ frame_sync_q[1];
 
+  // o pulso sincronizado copia o frame (parado) para o domínio clk;
+  // a decodificação usa só a cópia, um ciclo depois
+  logic [39:0] frame_clk_q;
+  logic        frame_rdy_q;
+
+  always_ff @(posedge i_clk) begin
+    if (frame_valid)
+      frame_clk_q <= frame_q;
+  end
+
+  always_ff @(posedge i_clk or negedge i_rst_n) begin
+    if (!i_rst_n) frame_rdy_q <= 1'b0;
+    else          frame_rdy_q <= frame_valid;
+  end
+
   logic       rwb;
   logic [5:0] addr;
   logic [31:0] wdata;
 
-  assign rwb   = frame_q[39];
-  assign addr  = frame_q[38:33];
-  assign wdata = frame_q[31:0];
+  assign rwb   = frame_clk_q[39];
+  assign addr  = frame_clk_q[38:33];
+  assign wdata = frame_clk_q[31:0];
 
   // ========================================================
   // CDC sys_clk/PLL -> clk: status com 2 FF
@@ -183,7 +198,7 @@ module minisoc_spi #(
       mem_sel_aes_q <= 1'b0;
       pll_enable_q  <= 1'b0;
       pll_div_sel_q <= '0;
-    end else if (frame_valid && !rwb) begin
+    end else if (frame_rdy_q && !rwb) begin
       // escrita; registradores R, NOP e endereços livres são ignorados
       case (addr)
         A_KEY0:        key_q[0]     <= wdata;
@@ -241,7 +256,7 @@ module minisoc_spi #(
   always_ff @(posedge i_clk or negedge i_rst_n) begin
     if (!i_rst_n)
       rdata_q <= '0;
-    else if (frame_valid && rwb)
+    else if (frame_rdy_q && rwb)
       rdata_q <= rd_mux;
   end
 
